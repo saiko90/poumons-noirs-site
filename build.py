@@ -44,7 +44,7 @@ TXT = {
         "chemin": "/", "autre": "en", "autreChemin": "/en", "autreLangue": "English", "locale": "fr_FR",
         "recuChemin": "/ordre",
         "title": "Opération Poumons Noirs : arrête de fumer avec un sergent instructeur",
-        "desc": "Un sergent instructeur dans ta poche pour arrêter de fumer ou de vapoter : 365 ordres vocaux, des appels vidéo quand tu craques, un SOS contre les envies et zéro pitié. Bientôt sur Android.",
+        "desc": "Le Sergent Noclope, un sergent instructeur dans ta poche pour arrêter de fumer ou de vapoter : 365 ordres vocaux, des appels vidéo quand tu craques, un SOS contre les envies et zéro pitié. Bientôt sur Android.",
         "marque": "Poumons Noirs", "navLabel": "Navigation", "navProgramme": "Le programme", "navCalcul": "Combien t'as cramé", "navMission": "Envoie le Sergent", "navJeu": "Écrase-Clopes", "navMedias": "Médias",
         "h1": "Arrête de fumer. C'est un ordre.",
         "chapeau": "Opération Poumons Noirs, c'est l'appli où un sergent instructeur te sort de la clope. Un ordre vocal par jour pendant un an, un SOS quand l'envie monte, et pas une once de pitié.",
@@ -160,7 +160,7 @@ TXT = {
         "chemin": "/en", "autre": "fr", "autreChemin": "/", "autreLangue": "Français", "locale": "en_US",
         "recuChemin": "/order",
         "title": "Operation Black Lungs: quit smoking with a drill sergeant",
-        "desc": "A drill sergeant in your pocket to quit smoking or vaping: 365 voiced orders, video calls when you crack, a craving SOS and zero mercy. Coming soon on Android.",
+        "desc": "Sergeant Noclope, a drill sergeant in your pocket to quit smoking or vaping: 365 voiced orders, video calls when you crack, a craving SOS and zero mercy. Coming soon on Android.",
         "marque": "Black Lungs", "navLabel": "Navigation", "navProgramme": "The program", "navCalcul": "Money burned", "navMission": "Send the Sergeant", "navJeu": "Cig Crush", "navMedias": "Media",
         "h1": "Quit smoking. That's an order.",
         "chapeau": "Operation Black Lungs is the app where a drill sergeant gets you off cigarettes. One voiced order a day for a year, an SOS when cravings hit, and not an ounce of mercy.",
@@ -270,7 +270,7 @@ TXT["fr"] = appliquer_typo(TXT["fr"])
 def tete(d, l, titre, desc, chemin, noindex=False, extra="", og=None):
     og = og or f"og-{l}-v2"
     autres = f'<link rel="alternate" hreflang="fr" href="{BASE}/"><link rel="alternate" hreflang="en" href="{BASE}/en"><link rel="alternate" hreflang="x-default" href="{BASE}/">' if not noindex else ""
-    robots = '<meta name="robots" content="noindex">' if noindex else ""
+    robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="max-image-preview:large">'
     return f"""<!doctype html>
 <html lang="{l}">
 <head>
@@ -305,7 +305,7 @@ def barre(d, l, avec_sections=True):
     if avec_sections:
         sections = f"""<div class="liens-sections"><a href="#programme">{e(d['navProgramme'])}</a><a href="#pertes-section">{e(d['navCalcul'])}</a><a href="#mission-section">{e(d['navMission'])}</a><a href="#medias">{e(d['navMedias'])}</a></div>"""
     return f"""<header class="barre"><div class="cadre">
-<a class="marque" href="{d['chemin']}"><img src="/img/icone-192-v2.png" alt="" width="38" height="38"><span>{e(d['marque'])}</span></a>
+<a class="marque" href="{d['chemin']}"><img src="/img/icone-96-v2.webp" alt="" width="38" height="38"><span>{e(d['marque'])}</span></a>
 <nav aria-label="{e(d['navLabel'])}">{sections}<a class="langue" href="{d['autreChemin']}" lang="{d['autre']}" hreflang="{d['autre']}" aria-label="{e(d['autreLangue'])}"><span class="langue-long" aria-hidden="true">{e(d['autreLangue'])}</span><span class="langue-court" aria-hidden="true">{d['langueCourt']}</span></a><a class="bouton bouton-barre" href="{'' if avec_sections else d['chemin']}#signer" aria-label="{e(d['barreCta'])}"><span class="cta-long" aria-hidden="true">{e(d['barreCta'])}</span><span class="cta-court" aria-hidden="true">{e(d['barreCtaCourt'])}</span></a></nav>
 </div></header>"""
 
@@ -353,16 +353,20 @@ def page_accueil(l, avec_jeu):
     d = TXT[l]
     jsonld = [
         {"@context": "https://schema.org", "@type": "MobileApplication", "name": "Opération Poumons Noirs" if l == "fr" else "Operation Black Lungs",
-         "alternateName": "Black Lungs" if l == "fr" else "Opération Poumons Noirs", "operatingSystem": "Android",
+         "alternateName": ["Black Lungs" if l == "fr" else "Opération Poumons Noirs", "Sergent Noclope"], "operatingSystem": "Android",
          "applicationCategory": "HealthApplication", "inLanguage": ["fr", "en"], "description": d["desc"],
-         "publisher": {"@type": "Organization", "name": "Swiss Digital Studio"}, "url": BASE + d["chemin"]},
+         "image": f"{BASE}/img/og-{l}-v2.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CHF"},
+         "sameAs": ["https://www.youtube.com/@SergentNoClope"],
+         "publisher": {"@type": "Organization", "name": "Swiss Digital Studio", "url": "https://www.swissdigitalstudio.ch"}, "url": BASE + d["chemin"]},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in d["faq"]]},
     ]
     extra = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
+    extra = ('<link rel="preload" as="image" href="/img/sergent/accueil-mobile-v2.webp" type="image/webp" media="(max-width: 1199px)" fetchpriority="high">'
+             '<link rel="preload" as="image" imagesrcset="/img/sergent/accueil-1400-v2.webp 1400w, /img/sergent/accueil-2330-v2.webp 2330w" imagesizes="1500px" type="image/webp" media="(min-width: 1200px)" fetchpriority="high">' + extra)
     prog = "".join(f"<li><h3>{e(t)}</h3><p>{e(p)}</p></li>" for t, p in d["prog"])
     def tel(i): return f'<div class="telephone"><img src="/img/{l}/capture_{i}-v3.webp" alt="{e(d["captures"][i-1])}" width="540" height="960" loading="lazy"></div>'
-    appel = (f'<div class="telephone"><video data-boucle autoplay muted loop playsinline preload="metadata" width="540" height="960" poster="/video/appel-sergent-{l}.jpg" '
+    appel = (f'<div class="telephone"><video data-boucle autoplay muted loop playsinline preload="metadata" width="540" height="960" poster="/video/appel-sergent-{l}.webp" '
              f'aria-label="{e(d["altAppel"])}"><source src="/video/appel-sergent-{l}.mp4" type="video/mp4"></video></div>')
     phones = tel(2) + appel + tel(4)
     devises = "".join(f'<option value="{e(v)}">{e(t)}</option>' for v, t in d["devises"])
@@ -373,7 +377,7 @@ def page_accueil(l, avec_jeu):
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(r)}</p></details>" for q, r in d["faq"])
     noms_videos = ["sergent-toi-oui-toi", "sergent-debout"]
     videos_sergent = "\n".join(
-        f'<figure class="video"><video controls preload="none" playsinline poster="/video/{f}.jpg"><source src="/video/{f}.mp4" type="video/mp4"></video><figcaption>{e(t)}</figcaption></figure>'
+        f'<figure class="video"><video controls preload="none" playsinline poster="/video/{f}.webp"><source src="/video/{f}.mp4" type="video/mp4"></video><figcaption>{e(t)}</figcaption></figure>'
         for f, t in zip([n + "-v4" for n in noms_videos], d["videosSergent"]))
     jeu = ""
     if avec_jeu:
@@ -396,7 +400,7 @@ def page_accueil(l, avec_jeu):
 <div class="cadre noel-grille">
 <div class="section-tete noel-tete"><h2 id="noel-titre">{e(d['noelTitre'])}</h2><p>{e(d['noelChapeau'])}</p></div>
 <div class="noel-video" data-teaser>
-<video controls playsinline preload="none" width="720" height="1280" poster="/video/noel-teaser-v1.jpg" aria-label="{e(d['noelAltVideo'])}"><source src="/video/noel-teaser-v1.mp4" type="video/mp4"></video>
+<video controls playsinline preload="none" width="720" height="1280" poster="/video/noel-teaser-v1.webp" aria-label="{e(d['noelAltVideo'])}"><source src="/video/noel-teaser-v1.mp4" type="video/mp4"></video>
 <button class="tampon teaser-lire" type="button" hidden><span><span class="tampon-icone" aria-hidden="true">&#9654;</span>{e(d['noelLire'])}</span></button>
 </div>
 <article class="feuille noel-ordre" aria-labelledby="noel-ordre-titre">
@@ -521,8 +525,8 @@ def page_accueil(l, avec_jeu):
 <div class="section-tete"><h2 id="medias-titre">{e(d['mediasTitre'])}</h2><p>{e(d['mediasChapeau'])}</p></div>
 <div class="videos">
 {videos_sergent}
-<figure class="video"><video controls preload="none" playsinline poster="/video/leve-toi.jpg"><source src="/video/leve-toi.mp4" type="video/mp4"></video><figcaption>{e(d['video1'])}</figcaption></figure>
-<figure class="video"><video controls preload="none" playsinline poster="/video/sergent-de-poche.jpg"><source src="/video/sergent-de-poche.mp4" type="video/mp4"></video><figcaption>{e(d['video2'])}</figcaption></figure>
+<figure class="video"><video controls preload="none" playsinline poster="/video/leve-toi.webp"><source src="/video/leve-toi.mp4" type="video/mp4"></video><figcaption>{e(d['video1'])}</figcaption></figure>
+<figure class="video"><video controls preload="none" playsinline poster="/video/sergent-de-poche.webp"><source src="/video/sergent-de-poche.mp4" type="video/mp4"></video><figcaption>{e(d['video2'])}</figcaption></figure>
 </div>
 <div class="captures" role="list" aria-label="{e(d['capturesLabel'])}">{captures}</div>
 <div class="presse"><p>{e(d['presseTexte'])}</p><a class="bouton" href="/presse/poumons-noirs-dossier-presse.zip" download>{e(d['presseBouton'])}</a></div>
@@ -581,6 +585,7 @@ def page_recu(l):
 
 
 def main():
+    MAJ = __import__("datetime").date.today().isoformat()
     avec_jeu = os.path.exists(os.path.join(SORTIE, "jeu.js"))
     fichiers = {
         "index.html": page_accueil("fr", avec_jeu),
@@ -590,9 +595,9 @@ def main():
         "robots.txt": f"User-agent: *\nAllow: /\nDisallow: /ordre\nDisallow: /order\nDisallow: /r/\nSitemap: {BASE}/sitemap.xml\n",
         "sitemap.xml": f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>{BASE}/</loc><xhtml:link rel="alternate" hreflang="fr" href="{BASE}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/en"/></url>
-<url><loc>{BASE}/en</loc><xhtml:link rel="alternate" hreflang="fr" href="{BASE}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/en"/></url>
-<url><loc>{BASE}/privacy</loc></url>
+<url><loc>{BASE}/</loc><lastmod>{MAJ}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="{BASE}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/en"/></url>
+<url><loc>{BASE}/en</loc><lastmod>{MAJ}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="{BASE}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/en"/></url>
+<url><loc>{BASE}/privacy</loc><lastmod>{MAJ}</lastmod></url>
 </urlset>
 """,
     }
