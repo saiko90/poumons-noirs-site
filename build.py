@@ -106,6 +106,7 @@ TXT = {
             5: [("/calculateur", "Le calculateur du Sergent")],
         },
         "calcLien": "Comment le Sergent calcule, avec un exemple chiffré",
+        "jeuLien": "Le jeu a sa page : gratuit, sans pub, et il marche même hors ligne",
         "faqGuide": "Envies, sevrage, aides pour arrêter : le guide du Sergent.",
         "progAvert": "Langage cru, réservé aux adultes. Si tu veux des câlins, passe ton chemin.",
         "capturesLabel": "Captures d'écran de l'appli",
@@ -343,7 +344,7 @@ def form_signature(d, source):
 def pied(d):
     return f"""<footer class="pied"><div class="cadre">
 <p>{e(d['pied'])}</p>
-<nav aria-label="{e(d['confidentialite'])}">{'<a href="/guide">Le guide du Sergent</a><a href="/calculateur">Calculateur</a>' if d['locale'] == 'fr_FR' else ''}<a href="/privacy{'#en' if d['locale'] == 'en_US' else ''}">{e(d['confidentialite'])}</a><a href="/suppression{'#en' if d['locale'] == 'en_US' else ''}">{e(d['suppression'])}</a><a href="mailto:contact@swissdigitalstudio.ch">contact@swissdigitalstudio.ch</a><a href="{d['autreChemin']}" lang="{d['autre']}">{e(d['autreLangue'])}</a></nav>
+<nav aria-label="{e(d['confidentialite'])}">{'<a href="/guide">Le guide du Sergent</a><a href="/ecrase-clopes">Écrase-Clopes</a><a href="/calculateur">Calculateur</a>' if d['locale'] == 'fr_FR' else ''}<a href="/privacy{'#en' if d['locale'] == 'en_US' else ''}">{e(d['confidentialite'])}</a><a href="/suppression{'#en' if d['locale'] == 'en_US' else ''}">{e(d['suppression'])}</a><a href="mailto:contact@swissdigitalstudio.ch">contact@swissdigitalstudio.ch</a><a href="{d['autreChemin']}" lang="{d['autre']}">{e(d['autreLangue'])}</a></nav>
 </div></footer>"""
 
 
@@ -446,7 +447,7 @@ def page_accueil(l, avec_jeu):
 <section class="section sombre" id="jeu" aria-labelledby="jeu-titre">
 <div class="cadre jeu-grille">
 <div class="jeu-gauche">
-<div class="section-tete"><h2 id="jeu-titre">{e(d['jeuTitre'])}</h2><p>{e(d['jeuChapeau'])}</p></div>
+<div class="section-tete"><h2 id="jeu-titre">{e(d['jeuTitre'])}</h2><p>{e(d['jeuChapeau'])}</p>{f'<p class="jeu-lien"><a href="/ecrase-clopes">{e(d["jeuLien"])}</a></p>' if "jeuLien" in d else ""}</div>
 <img class="jeu-sergent" src="/img/sergent/ecrase.webp" alt="{e(d['altEcrase'])}" width="600" height="845" loading="lazy">
 </div>
 <div id="ecrase-clopes" class="jeu" data-lang="{l}"><p class="jeu-aide">{e(d['jeuSansJs'])}</p></div>
@@ -613,6 +614,54 @@ def page_recu(l):
 """
 
 
+def ecrire_sw_jeu(page):
+    """Service worker de /ecrase-clopes : la page du jeu se rouvre et se joue sans réseau.
+    Liste des fichiers tirée de la page elle-même ; la version change quand l'un d'eux change."""
+    import hashlib
+    fichiers = sorted(set(re.findall(r'(?:src|href)="(/[^"#]+?\.(?:css|js|webp|png|woff2)(?:\?v=\d+)?)"', page)))
+    css = open(os.path.join(SORTIE, "style.css"), encoding="utf-8").read()
+    fichiers = ["/ecrase-clopes"] + sorted(set(fichiers + re.findall(r'url\("(/fonts/[^"]+\.woff2)"\)', css)))
+    h = hashlib.sha1(page.encode())
+    for f in fichiers[1:]:
+        with open(os.path.join(SORTIE, f.split("?")[0].lstrip("/")), "rb") as fl:
+            h.update(fl.read())
+    sw = f"""/* Écrase-Clopes hors ligne : garde la page du jeu et ce qu'il lui faut. Généré par build.py, ne pas modifier à la main. */
+const CACHE = "ecrase-clopes-{h.hexdigest()[:10]}";
+const PAGE = "/ecrase-clopes";
+const FICHIERS = {json.dumps(fichiers)};
+
+self.addEventListener("install", (ev) => {{
+  ev.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
+}});
+
+self.addEventListener("activate", (ev) => {{
+  ev.waitUntil(caches.keys()
+    .then((cles) => Promise.all(cles.filter((k) => k.startsWith("ecrase-clopes-") && k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+}});
+
+self.addEventListener("fetch", (ev) => {{
+  const r = ev.request, url = new URL(r.url);
+  if (r.method !== "GET" || url.origin !== location.origin) return;
+  if (r.mode === "navigate") {{
+    // La page d'abord sur le réseau (toujours à jour), la copie gardée si on est hors ligne.
+    ev.respondWith(fetch(r).then((rep) => {{
+      if (rep.ok && url.pathname === PAGE) {{ const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(PAGE, copie)); }}
+      return rep;
+    }}).catch(() => caches.match(PAGE)));
+    return;
+  }}
+  // Le reste : la copie gardée d'abord ; les sons et images sont gardés au passage, pour la partie suivante.
+  ev.respondWith(caches.match(r).then((deja) => deja || fetch(r).then((rep) => {{
+    if (rep.ok && /^\\/(audio|img|fonts)\\//.test(url.pathname)) {{ const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(r, copie)); }}
+    return rep;
+  }})));
+}});
+"""
+    with open(os.path.join(SORTIE, "sw-jeu.js"), "w", encoding="utf-8") as f:
+        f.write(sw)
+
+
 def main():
     MAJ = __import__("datetime").date.today().isoformat()
     avec_jeu = os.path.exists(os.path.join(SORTIE, "jeu.js"))
@@ -636,6 +685,8 @@ def main():
         os.makedirs(os.path.dirname(os.path.join(SORTIE, nom)), exist_ok=True)
         with open(os.path.join(SORTIE, nom), "w", encoding="utf-8") as f:
             f.write(contenu)
+    if "ecrase-clopes.html" in fichiers:
+        ecrire_sw_jeu(fichiers["ecrase-clopes.html"])
     print("Construit :", ", ".join(fichiers), "| jeu :", avec_jeu)
 
 

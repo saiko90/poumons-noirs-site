@@ -517,3 +517,26 @@ p { margin: 0 0 1em; }
 @media (max-width: 1239px) { .barre .liens-sections a[href="#mission-section"], .barre .liens-sections a[href="#medias"] { display: none; } }
 @media (max-width: 1079px) { .barre .liens-sections a[href="#pertes-section"] { display: none; } }
 #programme { overflow-x: clip; }
+
+/* ---------- Page Écrase-Clopes ---------- */
+.jeu-lien { margin-top: 1.2rem; }
+.jeu-lien a { color: var(--kaki); }
+.jeu-tete .jeu-grille { grid-template-areas: "intro jeu" "details jeu"; grid-template-rows: auto 1fr; row-gap: 0; }
+.jeu-intro { grid-area: intro; }
+.jeu-details { grid-area: details; }
+.jeu-tete .jeu { grid-area: jeu; }
+.guide-tete.jeu-tete h1 { font-size: clamp(3rem, 5.6vw, 4.6rem); max-width: none; }
+.h1-sous { display: block; margin-top: .7rem; font-size: .44em; line-height: 1.05; color: var(--kaki); }
+.jeu-atouts { list-style: none; display: grid; grid-template-columns: repeat(2, max-content); gap: .45rem 1.8rem; margin: 1.5rem 0 0; padding: 0; font-weight: 700; }
+.jeu-atouts li::before { content: "[X] "; white-space: pre; color: var(--sang); }
+.pieces { margin: 0 0 1.2rem; padding-left: 1.3rem; display: grid; gap: .55rem; }
+.pieces li::marker { color: var(--sang); }
+.grades { border-collapse: collapse; margin: 0 0 1.4rem; min-width: min(100%, 22rem); }
+.grades th, .grades td { padding: .4rem 1.6rem .4rem 0; border-bottom: 1px dashed rgba(28, 26, 21, .4); text-align: left; }
+.grades th { font-weight: 700; border-bottom: 2px solid var(--encre); }
+.grades td:last-child { font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .jeu-tete .jeu-grille { grid-template-columns: 1fr; grid-template-areas: "intro" "jeu" "details"; row-gap: 1.6rem; }
+}
+@media (max-width: 480px) { .jeu-atouts { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .guide-tete.jeu-tete h1 { font-size: 10.4vw; } }

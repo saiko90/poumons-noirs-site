@@ -113,6 +113,7 @@ def css():
 .feuille::before {{ content: ""; position: absolute; z-index: 2; left: -6px; right: -6px; top: -14px; height: 22px; pointer-events: none;
   background: {_neige()} repeat-x 0 0 / 160px 22px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .22)); }}
 .neige {{ position: fixed; inset: 0; width: 100%; height: 100%; z-index: 7; pointer-events: none; }}
+.jeu {{ position: relative; z-index: 8; }}
 @media (max-width: 1199px) {{ .ouverture {{ padding-top: 5.8rem; }} }}
 @media (max-width: 560px) {{ .barre .cadre {{ padding-top: 2.3rem; }} .boule-4 {{ --fil: 112px; }} }}
 @media (prefers-reduced-motion: reduce) {{ .ampoules, .boule {{ animation: none; }} }}

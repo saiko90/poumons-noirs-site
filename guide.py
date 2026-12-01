@@ -11,6 +11,8 @@ VISAGES = {"pointe": (384, 373), "crie": (326, 382), "sourire-en-coin": (303, 37
 PAGES = [
     ("envie", "/guide/envie-de-fumer", "Envie de fumer : tiens 3 minutes",
      "Une envie dure quelques minutes. La méthode pour la laisser crever, et les pièges qui font craquer."),
+    ("jeu", "/ecrase-clopes", "Écrase-Clopes, le jeu contre l'envie",
+     "Le petit jeu du SOS envie : trois minutes pour écraser l'envie. Gratuit, sans pub, et il marche hors ligne."),
     ("sevrage", "/guide/sevrage-tabagique", "Le sevrage tabagique",
      "Irritabilité, fatigue, faim, sommeil : ce que le manque te fait, combien de temps ça dure, et quoi faire."),
     ("preparer", "/guide/preparer-son-arret", "Préparer ton Jour J en 7 étapes",
@@ -30,8 +32,8 @@ def pages(b):
     def t(s):
         return e(typo(s).replace(" %", "\u202f%"))
 
-    def fil(nom, chemin):
-        etapes = [("Accueil", "/"), ("Guide", "/guide")] + ([] if chemin == "/guide" else [(nom, chemin)])
+    def fil(nom, chemin, parent=True):
+        etapes = [("Accueil", "/")] + ([("Guide", "/guide")] if parent else []) + ([] if chemin == "/guide" else [(nom, chemin)])
         liens = ' <span aria-hidden="true">/</span> '.join(
             f'<span aria-current="page">{t(n)}</span>' if c == chemin else f'<a href="{c}">{t(n)}</a>' for n, c in etapes)
         jsonld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -83,23 +85,24 @@ def pages(b):
     avert = ('<p class="guide-avert">Infos générales, pas un avis médical. Pour choisir, doser ou combiner une aide : ton pharmacien ou ton médecin. '
              'Urgence : 144 (Suisse), 15 (France), 112 (Europe).</p>')
 
-    def page(chemin, titre_seo, desc, h1, chapeau, corps, jsonld, nom_fil, visage, extra_tete="", apres_corps="", avec_sources=True):
-        f, fil_ld = fil(nom_fil, chemin)
+    def page(chemin, titre_seo, desc, h1, chapeau, corps, jsonld, nom_fil, visage, extra_tete="", apres_corps="", avec_sources=True,
+             entete=None, parent=True, classe="page-guide", apres_pied="", og=None):
+        f, fil_ld = fil(nom_fil, chemin, parent)
         lds = [fil_ld] + jsonld
         extra = extra_tete + "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in lds)
-        return f"""{b.tete(d, 'fr', titre_seo, desc, chemin, extra=extra, alt="")}
-<body class="page-guide">
+        return f"""{b.tete(d, 'fr', titre_seo, desc, chemin, extra=extra, alt="", og=og)}
+<body class="{classe}">
 <a class="visually-hidden" href="#titre">Aller au contenu</a>
 {b.habillage.html()}
 {b.barre(d, 'fr', avec_sections=False, liens=[('/guide', 'Le guide'), ('/calculateur', 'Calculateur')])}
 <main>
-<header class="guide-tete"><div class="cadre">
+{entete(f) if entete else f"""<header class="guide-tete"><div class="cadre">
 <img class="guide-visage" src="/img/sergent/{visage}.webp" alt="" width="{VISAGES[visage][0]}" height="{VISAGES[visage][1]}" loading="lazy">
 {f}
 <h1 id="titre">{t(h1)}</h1>
 <p class="guide-chapeau">{t(chapeau)}</p>
 <p class="guide-maj">Mis à jour le {b.date_courte('fr', b.date.fromisoformat(MAJ))}.{' Infos vérifiées sur les sources citées.' if avec_sources else ''}</p>
-</div></header>
+</div></header>"""}
 {apres_corps}
 <article class="papier guide"><div class="cadre guide-corps">
 {corps}
@@ -109,7 +112,7 @@ def pages(b):
 </main>
 {b.pied(d)}
 {b.script_textes(d)}
-</body>
+{apres_pied}</body>
 </html>
 """
 
@@ -142,7 +145,7 @@ def pages(b):
 <li><strong>{t("Regarde-la passer.")}</strong> {t("T'as une envie, c'est tout. Une envie, ça se regarde passer comme un train. Tu montes pas dedans.")}</li>
 </ol>
 <p>{t("Quelques minutes plus tard, elle est partie. Retiens bien ça : elle part toujours.")}</p>
-<p>{t("Dans l'appli, le bouton SOS lance ces trois minutes avec la voix du Sergent, ou une partie d'Écrase-Clopes pour te vider la tête.")}</p>
+<p>{t("Dans l'appli, le bouton SOS lance ces trois minutes avec la voix du Sergent, ou une partie d'")}<a href="/ecrase-clopes">Écrase-Clopes</a>{t(" pour te vider la tête. Le jeu se joue aussi ici, gratuitement, et même hors ligne.")}</p>
 <h2>Ta parade, prête à l'avance</h2>
 <p>{t(plan['texte'])}</p>
 <p class="ordre-sergent"><b>Ta mission</b> {t(plan['mission'])}</p>
@@ -272,6 +275,72 @@ def pages(b):
                  "applicationCategory": "HealthApplication", "operatingSystem": "Tous", "inLanguage": "fr",
                  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CHF"}}],
         "Calculateur", "degout", apres_corps=calc, avec_sources=False)
+    # ---------------------------------------------------------------- Écrase-Clopes
+    grades = [("Recrue", 0), ("Soldat", 8000), ("Caporal", 15000), ("Sergent", 22000), ("Commando", 30000),
+              ("Lieutenant", 40000), ("Capitaine", 52000), ("Légende", 70000)]
+    lignes_grades = "".join(f"<tr><td>{t(g)}</td><td>{'dès le départ' if p == 0 else t(f'{p:,} points'.replace(',', chr(8239)))}</td></tr>" for g, p in grades)
+    faq_jeu = [
+        ("Écrase-Clopes est gratuit ?", "Oui, ici comme dans l'appli. Pas d'achat dans le jeu, rien à débloquer : tout est là dès la première partie."),
+        ("Il y a des pubs ?", "Non. Zéro pub, ni sur le site ni dans l'appli."),
+        ("Le jeu marche hors ligne ?", "Oui. Dans l'appli Android, il tourne sans réseau. Sur le site, ouvre la page une fois avec du réseau : ensuite, elle se rouvre et se joue même sans connexion."),
+        ("Faut-il créer un compte ?", "Non. Tu ouvres la page et tu joues. Ton record reste sur ton appareil, nulle part ailleurs."),
+        ("Ça aide vraiment à ne pas fumer ?", "Le jeu occupe tes mains et ta tête pendant les quelques minutes que dure une envie. Ce n'est pas un traitement : pour arrêter, combine-le avec un plan et, si tu veux, des aides."),
+    ]
+    questions = "".join(f"<section class=\"qr\"><h3>{t(q)}</h3><p>{t(r)}</p></section>" for q, r in faq_jeu)
+    corps = f"""<h2>Comment on joue</h2>
+<p>{t("Glisse une pièce vers sa voisine pour en aligner trois ou plus : elles sautent, les autres tombent, et les réactions en chaîne rapportent gros. Tu as trois minutes. Quand le chrono tombe, l'envie aussi.")}</p>
+<ul class="pieces">
+<li><strong>{t("4 en ligne : la roquette.")}</strong> {t("Elle nettoie toute sa ligne ou toute sa colonne.")}</li>
+<li><strong>{t("En L ou en T : la grenade.")}</strong> {t("Elle fait sauter tout ce qui l'entoure.")}</li>
+<li><strong>{t("5 en ligne : le crâne.")}</strong> {t("Échange-le avec une pièce : toutes celles de la même couleur explosent. Deux crânes ensemble, et c'est tout le plateau qui part.")}</li>
+</ul>
+<p>{t("Plus de coup possible ? Le plateau se mélange tout seul. Au clavier : les flèches pour te déplacer, Entrée pour choisir une pièce puis sa voisine.")}</p>
+<h2>Les grades</h2>
+<p>{t("Ton score te donne ton grade. Le Sergent ne fait pas de cadeau.")}</p>
+<table class="grades"><thead><tr><th scope="col">Grade</th><th scope="col">Score</th></tr></thead><tbody>{lignes_grades}</tbody></table>
+<h2>Pourquoi trois minutes ?</h2>
+<p>{t("Parce qu'une envie de fumer dure en général 3 à 5 minutes. Elle monte, elle frappe, puis elle retombe. Le jeu occupe tes mains et ta tête le temps qu'elle crève.")} <a href="/guide/envie-de-fumer">{t("Tenir face à une envie de fumer, la méthode complète.")}</a></p>
+<h2>Gratuit, sans pub, hors ligne</h2>
+<p>{t("Pas de pub, pas de compte, pas de pièces à acheter. Ton record reste dans ton navigateur. Et une fois la page ouverte avec du réseau, elle se rouvre même sans connexion : en mode avion, dans le train, au fond d'une cave.")}</p>
+<h2>Dans l'appli</h2>
+<p>{t("Dans Opération Poumons Noirs, Écrase-Clopes est dans le SOS envie : quand l'envie monte, le Sergent te lance une partie, et il commente chaque coup. Mêmes règles, et il tourne hors ligne aussi.")}</p>
+<h2>Questions</h2>
+{questions}"""
+    titre = "Écrase-Clopes : petit jeu gratuit, sans pub et hors ligne"
+    desc = ("Le petit jeu du Sergent contre l'envie de fumer : aligne les clopes, écrase-les, tiens trois minutes. "
+            "Gratuit, sans pub, sans inscription, et il marche hors ligne.")
+    chapeau = ("Une envie de fumer dure quelques minutes. Une partie aussi. Aligne les clopes, fais-les sauter, "
+               "tiens trois minutes : quand le chrono tombe, l'envie est morte.")
+
+    def entete_jeu(f):
+        atouts = "".join(f"<li>{t(x)}</li>" for x in ("Gratuit, pour toujours", "Zéro pub", "Sans compte", "Marche hors ligne"))
+        return f"""<header class="guide-tete jeu-tete"><div class="cadre jeu-grille">
+<div class="jeu-intro">
+{f}
+<h1 id="titre">Écrase-Clopes <span class="h1-sous">{t("le petit jeu contre l'envie de fumer")}</span></h1>
+</div>
+<div id="ecrase-clopes" class="jeu" data-lang="fr"><p class="jeu-aide">{t("Le jeu a besoin de JavaScript pour tourner.")}</p></div>
+<div class="jeu-details">
+<p class="guide-chapeau">{t(chapeau)}</p>
+<ul class="jeu-atouts">{atouts}</ul>
+<p class="guide-maj">Mis à jour le {b.date_courte('fr', b.date.fromisoformat(MAJ))}.</p>
+</div>
+</div></header>"""
+
+    jeu_ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": "Écrase-Clopes", "url": b.BASE + "/ecrase-clopes",
+              "description": desc, "inLanguage": "fr", "genre": ["Puzzle", "Match 3"], "gamePlatform": ["Navigateur web", "Android"],
+              "applicationCategory": "Game", "operatingSystem": "Web, Android", "isAccessibleForFree": True,
+              "image": f"{b.BASE}/img/og-jeu-fr.jpg",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CHF"},
+              "publisher": {"@type": "Organization", "name": "Swiss Digital Studio", "url": "https://www.swissdigitalstudio.ch"}}
+    faq_ld_jeu = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq_jeu]}
+    sw = ('<script>if ("serviceWorker" in navigator) addEventListener("load", () => '
+          'navigator.serviceWorker.register("/sw-jeu.js", { scope: "/ecrase-clopes" }).catch(() => {}));</script>\n')
+    sortie["ecrase-clopes.html"] = page("/ecrase-clopes", titre, desc, "", chapeau, corps + avert, [jeu_ld, faq_ld_jeu],
+        "Écrase-Clopes", "", entete=entete_jeu, parent=False, classe="page-guide page-jeu", avec_sources=False,
+        extra_tete='<meta property="og:image:alt" content="Écrase-Clopes, le jeu du Sergent">', og="og-jeu-fr",
+        apres_pied='<script src="/jeu.js?v=2" defer></script>\n' + sw)
     return sortie
 
 
