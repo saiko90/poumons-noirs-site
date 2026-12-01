@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Construit le site Opération Poumons Noirs (FR + EN) dans site/."""
-import html, json, os, re
+import html, json, os, re, sys
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
+
+import noel as habillage   # décor de Noël (noel.py)
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = os.path.join(ICI, "site")
@@ -12,6 +14,10 @@ MOTIFS = ["lundi", "cachette", "vape", "craque", "pause", "prix", "bravo"]
 # Jour J : sortie estimée sur Google Play (le compte à rebours s'arrête à minuit, heure suisse).
 # Pour déplacer la date, change cette ligne et relance build.py : compteur, date affichée et FAQ suivent.
 LANCEMENT = date(2026, 12, 4)
+
+# Google Play : passe PLAY_EN_LIGNE à True dès que la fiche est publique (les boutons du guide mènent alors au Play Store).
+PLAY_URL = "https://play.google.com/store/apps/details?id=ch.swissdigitalstudio.poumonsnoirs"
+PLAY_EN_LIGNE = False
 
 e = html.escape
 
@@ -45,7 +51,7 @@ TXT = {
         "recuChemin": "/ordre",
         "title": "Opération Poumons Noirs : arrête de fumer avec un sergent instructeur",
         "desc": "Le Sergent Noclope, un sergent instructeur dans ta poche pour arrêter de fumer ou de vapoter : 365 ordres vocaux, des appels vidéo quand tu craques, un SOS contre les envies et zéro pitié. Bientôt sur Android.",
-        "marque": "Poumons Noirs", "navLabel": "Navigation", "navProgramme": "Le programme", "navCalcul": "Combien t'as cramé", "navMission": "Envoie le Sergent", "navJeu": "Écrase-Clopes", "navMedias": "Médias",
+        "marque": "Poumons Noirs", "navLabel": "Navigation", "navProgramme": "Le programme", "navCalcul": "Combien t'as cramé", "navMission": "Envoie le Sergent", "navJeu": "Écrase-Clopes", "navMedias": "Médias", "navGuide": "Le guide",
         "h1": "Arrête de fumer. C'est un ordre.",
         "chapeau": "Opération Poumons Noirs, c'est l'appli où un sergent instructeur te sort de la clope. Un ordre vocal par jour pendant un an, un SOS quand l'envie monte, et pas une once de pitié.",
         "jjTitre": "Sortie sur Google Play dans", "jjUnites": ["jours", "heures", "minutes", "secondes"],
@@ -93,6 +99,14 @@ TXT = {
             ("Le binôme", "Fais équipe avec un pote. Il flanche ? Envoie-lui le Sergent passer un savon."),
             ("Clope ou vape", "Tu vapotes ? Même combat, même sergent."),
         ],
+        "progLiens": {
+            2: [("/guide/envie-de-fumer", "Tenir face à une envie de fumer")],
+            3: [("/guide/preparer-son-arret", "Les 7 Classes, en détail")],
+            4: [("/guide/aides-pour-arreter-de-fumer", "Les aides pour arrêter de fumer"), ("/guide/sevrage-tabagique", "Le sevrage, symptôme par symptôme")],
+            5: [("/calculateur", "Le calculateur du Sergent")],
+        },
+        "calcLien": "Comment le Sergent calcule, avec un exemple chiffré",
+        "faqGuide": "Envies, sevrage, aides pour arrêter : le guide du Sergent.",
         "progAvert": "Langage cru, réservé aux adultes. Si tu veux des câlins, passe ton chemin.",
         "capturesLabel": "Captures d'écran de l'appli",
         "captures": ["L'appel vidéo du Sergent", "Un sergent dans ta poche : l'ordre du jour", "SOS envie : trois minutes pour tuer l'envie", "Les Classes avant le Jour J", "Le QG : arsenal, réponses, renfort", "Le rapport de guerre", "Grades et trophées", "Mode clope ou vape"],
@@ -267,12 +281,12 @@ def appliquer_typo(d):
 TXT["fr"] = appliquer_typo(TXT["fr"])
 
 
-def tete(d, l, titre, desc, chemin, noindex=False, extra="", og=None):
+def tete(d, l, titre, desc, chemin, noindex=False, extra="", og=None, alt=None):
     og = og or f"og-{l}-v2"
-    autres = f'<link rel="alternate" hreflang="fr" href="{BASE}/"><link rel="alternate" hreflang="en" href="{BASE}/en"><link rel="alternate" hreflang="x-default" href="{BASE}/">' if not noindex else ""
+    autres = alt if alt is not None else f'<link rel="alternate" hreflang="fr" href="{BASE}/"><link rel="alternate" hreflang="en" href="{BASE}/en"><link rel="alternate" hreflang="x-default" href="{BASE}/">' if not noindex else ""
     robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="max-image-preview:large">'
     return f"""<!doctype html>
-<html lang="{l}">
+<html lang="{l}"{' class="noel"' if habillage.ACTIF else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -295,15 +309,19 @@ def tete(d, l, titre, desc, chemin, noindex=False, extra="", og=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon-v2.png">
 <link rel="preload" href="/fonts/stardos-stencil-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
+{habillage.tete()}
 {extra}
 </head>"""
 
 
-def barre(d, l, avec_sections=True):
+def barre(d, l, avec_sections=True, liens=None):
     sections = ""
     if avec_sections:
-        sections = f"""<div class="liens-sections"><a href="#programme">{e(d['navProgramme'])}</a><a href="#pertes-section">{e(d['navCalcul'])}</a><a href="#mission-section">{e(d['navMission'])}</a><a href="#medias">{e(d['navMedias'])}</a></div>"""
+        guide = f'<a href="/guide">{e(d["navGuide"])}</a>' if "navGuide" in d else ""
+        sections = f"""<div class="liens-sections"><a href="#programme">{e(d['navProgramme'])}</a><a href="#pertes-section">{e(d['navCalcul'])}</a><a href="#mission-section">{e(d['navMission'])}</a><a href="#medias">{e(d['navMedias'])}</a>{guide}</div>"""
+    elif liens:
+        sections = '<div class="liens-sections">' + "".join(f'<a href="{h}">{e(t)}</a>' for h, t in liens) + "</div>"
     return f"""<header class="barre"><div class="cadre">
 <a class="marque" href="{d['chemin']}"><img src="/img/icone-96-v2.webp" alt="" width="38" height="38"><span>{e(d['marque'])}</span></a>
 <nav aria-label="{e(d['navLabel'])}">{sections}<a class="langue" href="{d['autreChemin']}" lang="{d['autre']}" hreflang="{d['autre']}" aria-label="{e(d['autreLangue'])}"><span class="langue-long" aria-hidden="true">{e(d['autreLangue'])}</span><span class="langue-court" aria-hidden="true">{d['langueCourt']}</span></a><a class="bouton bouton-barre" href="{'' if avec_sections else d['chemin']}#signer" aria-label="{e(d['barreCta'])}"><span class="cta-long" aria-hidden="true">{e(d['barreCta'])}</span><span class="cta-court" aria-hidden="true">{e(d['barreCtaCourt'])}</span></a></nav>
@@ -325,7 +343,7 @@ def form_signature(d, source):
 def pied(d):
     return f"""<footer class="pied"><div class="cadre">
 <p>{e(d['pied'])}</p>
-<nav aria-label="{e(d['confidentialite'])}"><a href="/privacy{'#en' if d['locale'] == 'en_US' else ''}">{e(d['confidentialite'])}</a><a href="/suppression{'#en' if d['locale'] == 'en_US' else ''}">{e(d['suppression'])}</a><a href="mailto:contact@swissdigitalstudio.ch">contact@swissdigitalstudio.ch</a><a href="{d['autreChemin']}" lang="{d['autre']}">{e(d['autreLangue'])}</a></nav>
+<nav aria-label="{e(d['confidentialite'])}">{'<a href="/guide">Le guide du Sergent</a><a href="/calculateur">Calculateur</a>' if d['locale'] == 'fr_FR' else ''}<a href="/privacy{'#en' if d['locale'] == 'en_US' else ''}">{e(d['confidentialite'])}</a><a href="/suppression{'#en' if d['locale'] == 'en_US' else ''}">{e(d['suppression'])}</a><a href="mailto:contact@swissdigitalstudio.ch">contact@swissdigitalstudio.ch</a><a href="{d['autreChemin']}" lang="{d['autre']}">{e(d['autreLangue'])}</a></nav>
 </div></footer>"""
 
 
@@ -349,6 +367,47 @@ def compte_a_rebours(d, l):
 </div>"""
 
 
+def section_pertes(d, avec_tete=True, lien=True):
+    """Le calculateur « Combien t'as cramé ? » (accueil et page /calculateur)."""
+    devises = "".join(f'<option value="{e(v)}">{e(t)}</option>' for v, t in d["devises"])
+    tete_section = f'<div class="section-tete"><h2 id="pertes-titre">{e(d["calcTitre"])}</h2><p>{e(d["calcChapeau"])}</p></div>' if avec_tete else ""
+    lien_bas = f'<p class="pertes-lien"><a href="/calculateur">{e(d["calcLien"])}</a></p>\n' if lien and "calcLien" in d else ""
+    return f"""<section class="section sombre{'' if avec_tete else ' pertes-seule'}" id="pertes-section" {'aria-labelledby="pertes-titre"' if avec_tete else 'aria-label="Calculateur"'}>
+<div class="cadre">
+{tete_section}
+<div class="pertes-grille">
+<form class="feuille pertes-form" id="pertes">
+<div class="feuille-tete"><span class="feuille-titre">{e(d['calcFeuille'])}</span><span class="feuille-ref">{e(d['calcRef'])}</span></div>
+<div class="pertes-champs">
+<label class="champ"><span class="champ-label">{e(d['parJour'])}</span><input name="parjour" type="number" inputmode="decimal" min="1" max="100" step="1" value="15"></label>
+<div class="champ"><label class="champ-label" for="prix">{e(d['prixPaquet'])}</label><span class="prix-ligne"><input id="prix" name="prix" type="number" inputmode="decimal" min="0" step="0.05" value="{d['prixDefaut']}"><select name="devise" aria-label="{e(d['devise'])}">{devises}</select></span></div>
+<label class="champ"><span class="champ-label">{e(d['parPaquet'])}</span><input name="parpaquet" type="number" inputmode="numeric" min="1" max="50" step="1" value="20"></label>
+<label class="champ"><span class="champ-label">{e(d['annees'])}</span><input name="annees" type="number" inputmode="decimal" min="0" max="80" step="1" value="10"></label>
+</div>
+<button class="bouton" type="submit">{e(d['calculer'])}</button>
+</form>
+<div class="pertes-resultat" aria-live="polite">
+<p class="pertes-vide" id="pertes-vide">{e(d['calcVide'])}</p>
+<div id="pertes-resultat" hidden>
+<p>{e(d['tuAsCrame'])}</p>
+<p class="pertes-somme">0</p>
+<ul class="pertes-details">
+<li>{e(d['parAn'])} <strong data-r="an"></strong></li>
+<li>{e(d['parMois'])} <strong data-r="mois"></strong></li>
+<li>{e(d['clopesFumees'])} <strong data-r="clopes"></strong></li>
+<li>{e(d['boutABout'])} <strong data-r="km"></strong></li>
+</ul>
+<div class="reaction">
+<img class="reaction-visage" id="pertes-visage" src="/img/sergent/sourire-en-coin.webp" alt="" width="303" height="375" loading="lazy">
+<div class="reaction-texte"><p>{e(d['reactionTexte'])}</p><button class="tampon tampon-petit" type="button" id="pertes-rejouer"><span>{e(d['reecouter'])}</span></button></div>
+</div>
+</div>
+</div>
+</div>
+{lien_bas}</div>
+</section>"""
+
+
 def page_accueil(l, avec_jeu):
     d = TXT[l]
     jsonld = [
@@ -362,14 +421,16 @@ def page_accueil(l, avec_jeu):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in d["faq"]]},
     ]
     extra = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
-    extra = ('<link rel="preload" as="image" href="/img/sergent/accueil-mobile-v2.webp" type="image/webp" media="(max-width: 1199px)" fetchpriority="high">'
-             '<link rel="preload" as="image" imagesrcset="/img/sergent/accueil-1400-v2.webp 1400w, /img/sergent/accueil-2330-v2.webp 2330w" imagesizes="1500px" type="image/webp" media="(min-width: 1200px)" fetchpriority="high">' + extra)
-    prog = "".join(f"<li><h3>{e(t)}</h3><p>{e(p)}</p></li>" for t, p in d["prog"])
+    v = "noel" if habillage.ACTIF else "v2"      # en décembre, le Sergent porte le bonnet
+    extra = (f'<link rel="preload" as="image" href="/img/sergent/accueil-mobile-{v}.webp" type="image/webp" media="(max-width: 1199px)" fetchpriority="high">'
+             f'<link rel="preload" as="image" imagesrcset="/img/sergent/accueil-1400-{v}.webp 1400w, /img/sergent/accueil-2330-{v}.webp 2330w" imagesizes="1500px" type="image/webp" media="(min-width: 1200px)" fetchpriority="high">' + extra)
+    liens_prog = d.get("progLiens", {})
+    prog = "".join(f"<li><h3>{e(t)}</h3><p>{e(p)}</p>" + "".join(f'<a class="prog-lien" href="{h}">{e(x)}</a>' for h, x in liens_prog.get(i, [])) + "</li>"
+                   for i, (t, p) in enumerate(d["prog"]))
     def tel(i): return f'<div class="telephone"><img src="/img/{l}/capture_{i}-v3.webp" alt="{e(d["captures"][i-1])}" width="540" height="960" loading="lazy"></div>'
     appel = (f'<div class="telephone"><video data-boucle autoplay muted loop playsinline preload="metadata" width="540" height="960" poster="/video/appel-sergent-{l}.webp" '
              f'aria-label="{e(d["altAppel"])}"><source src="/video/appel-sergent-{l}.mp4" type="video/mp4"></video></div>')
     phones = tel(2) + appel + tel(4)
-    devises = "".join(f'<option value="{e(v)}">{e(t)}</option>' for v, t in d["devises"])
     motifs = "".join(
         f'<label class="motif"><input type="radio" name="motif" value="{m}"{" checked" if m == "lundi" else ""}><span class="case" aria-hidden="true"></span><span>{e(d["motifs"][m])}</span></label>'
         for m in MOTIFS)
@@ -419,12 +480,13 @@ def page_accueil(l, avec_jeu):
     return f"""{tete(d, l, d['title'], d['desc'], d['chemin'], extra=extra)}
 <body>
 <a class="visually-hidden" href="#titre">{'Aller au contenu' if l == 'fr' else 'Skip to content'}</a>
+{habillage.html()}
 {barre(d, l)}
 <main>
 <section class="ouverture" aria-labelledby="titre">
 <picture class="ouverture-photo">
-<source media="(max-width: 1199px)" srcset="/img/sergent/accueil-mobile-v2.webp" type="image/webp">
-<img src="/img/sergent/accueil-1400-v2.webp" srcset="/img/sergent/accueil-1400-v2.webp 1400w, /img/sergent/accueil-2330-v2.webp 2330w" sizes="(min-width: 1200px) 1500px, 100vw" alt="{e(d['altSergent'])}" width="2330" height="1438" fetchpriority="high">
+<source media="(max-width: 1199px)" srcset="/img/sergent/accueil-mobile-{v}.webp" type="image/webp">
+<img src="/img/sergent/accueil-1400-{v}.webp" srcset="/img/sergent/accueil-1400-{v}.webp 1400w, /img/sergent/accueil-2330-{v}.webp 2330w" sizes="(min-width: 1200px) 1500px, 100vw" alt="{e(d['altSergent'])}" width="2330" height="1438" fetchpriority="high">
 </picture>
 <div class="cadre ouverture-grille">
 <div class="ouverture-texte">
@@ -456,41 +518,7 @@ def page_accueil(l, avec_jeu):
 </div>
 </section>
 
-<section class="section sombre" id="pertes-section" aria-labelledby="pertes-titre">
-<div class="cadre">
-<div class="section-tete"><h2 id="pertes-titre">{e(d['calcTitre'])}</h2><p>{e(d['calcChapeau'])}</p></div>
-<div class="pertes-grille">
-<form class="feuille pertes-form" id="pertes">
-<div class="feuille-tete"><span class="feuille-titre">{e(d['calcFeuille'])}</span><span class="feuille-ref">{e(d['calcRef'])}</span></div>
-<div class="pertes-champs">
-<label class="champ"><span class="champ-label">{e(d['parJour'])}</span><input name="parjour" type="number" inputmode="decimal" min="1" max="100" step="1" value="15"></label>
-<div class="champ"><label class="champ-label" for="prix">{e(d['prixPaquet'])}</label><span class="prix-ligne"><input id="prix" name="prix" type="number" inputmode="decimal" min="0" step="0.05" value="{d['prixDefaut']}"><select name="devise" aria-label="{e(d['devise'])}">{devises}</select></span></div>
-<label class="champ"><span class="champ-label">{e(d['parPaquet'])}</span><input name="parpaquet" type="number" inputmode="numeric" min="1" max="50" step="1" value="20"></label>
-<label class="champ"><span class="champ-label">{e(d['annees'])}</span><input name="annees" type="number" inputmode="decimal" min="0" max="80" step="1" value="10"></label>
-</div>
-<button class="bouton" type="submit">{e(d['calculer'])}</button>
-</form>
-<div class="pertes-resultat" aria-live="polite">
-<p class="pertes-vide" id="pertes-vide">{e(d['calcVide'])}</p>
-<div id="pertes-resultat" hidden>
-<p>{e(d['tuAsCrame'])}</p>
-<p class="pertes-somme">0</p>
-<ul class="pertes-details">
-<li>{e(d['parAn'])} <strong data-r="an"></strong></li>
-<li>{e(d['parMois'])} <strong data-r="mois"></strong></li>
-<li>{e(d['clopesFumees'])} <strong data-r="clopes"></strong></li>
-<li>{e(d['boutABout'])} <strong data-r="km"></strong></li>
-</ul>
-<div class="reaction">
-<img class="reaction-visage" id="pertes-visage" src="/img/sergent/sourire-en-coin.webp" alt="" width="303" height="375" loading="lazy">
-<div class="reaction-texte"><p>{e(d['reactionTexte'])}</p><button class="tampon tampon-petit" type="button" id="pertes-rejouer"><span>{e(d['reecouter'])}</span></button></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
+{section_pertes(d)}
 <section class="section papier" id="mission-section" aria-labelledby="mission-titre">
 <div class="cadre mission-grille">
 <div class="section-tete">
@@ -536,7 +564,7 @@ def page_accueil(l, avec_jeu):
 <section class="section {questions_classe}" id="questions" aria-labelledby="questions-titre">
 <div class="cadre">
 <div class="section-tete"><h2 id="questions-titre">{e(d['faqTitre'])}</h2></div>
-<div class="questions">{faq}<p class="questions-lien"><a href="/privacy{'#en' if l == 'en' else ''}">{e(d['faqLien'])}</a></p></div>
+<div class="questions">{faq}{f'<p class="questions-lien"><a href="/guide">{e(d["faqGuide"])}</a></p>' if "faqGuide" in d else ""}<p class="questions-lien"><a href="/privacy{'#en' if l == 'en' else ''}">{e(d['faqLien'])}</a></p></div>
 </div>
 </section>
 </main>
@@ -552,6 +580,7 @@ def page_recu(l):
     d = TXT[l]
     return f"""{tete(d, l, d['recuTitle'], d['recuDesc'], d['recuChemin'], noindex=True, og=f"og-ordre-{l}-v2", extra='<link rel="preload" as="image" href="/img/sergent/crie.webp">')}
 <body data-page="recu">
+{habillage.html()}
 {barre(d, l, avec_sections=False)}
 <main class="recu">
 <div class="cadre">
@@ -598,10 +627,13 @@ def main():
 <url><loc>{BASE}/</loc><lastmod>{MAJ}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="{BASE}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/en"/></url>
 <url><loc>{BASE}/en</loc><lastmod>{MAJ}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="{BASE}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/en"/></url>
 <url><loc>{BASE}/privacy</loc><lastmod>{MAJ}</lastmod></url>
-</urlset>
+{"".join(f"<url><loc>{BASE}{u}</loc><lastmod>{__import__('guide').MAJ}</lastmod></url>" + chr(10) for u in __import__('guide').urls())}</urlset>
 """,
     }
+    import guide
+    fichiers.update(guide.pages(sys.modules[__name__]))
     for nom, contenu in fichiers.items():
+        os.makedirs(os.path.dirname(os.path.join(SORTIE, nom)), exist_ok=True)
         with open(os.path.join(SORTIE, nom), "w", encoding="utf-8") as f:
             f.write(contenu)
     print("Construit :", ", ".join(fichiers), "| jeu :", avec_jeu)

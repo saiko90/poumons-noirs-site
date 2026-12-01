@@ -1,0 +1,799 @@
+{
+ "verifie_le": "2026-11-17",
+ "classes": [
+  {
+   "num": 1,
+   "titre": "CONNAIS TON ENNEMI",
+   "sous_titre": "Nicotine, réflexes, rituels : ce qui te tient en laisse",
+   "texte": "Première leçon : on ne bat pas un ennemi qu'on ne connaît pas. Le tien a trois unités. La nicotine : elle tient ton cerveau, et le manque frappe fort les premiers jours, puis faiblit. Les réflexes : ta main qui part vers le paquet sans te demander ton avis. Les rituels : café, voiture, pause, stress. Chaque clope est collée à un moment. Aujourd'hui, tu fumes encore. Mais chaque clope, tu la regardes en face et tu la notes.",
+   "mission": "Note chaque clope fumée aujourd'hui et ce qui l'a déclenchée. Toutes, bordel. Celle que t'oublies de noter, c'est celle qui te tient le plus.",
+   "checklist": [
+    "Note chaque clope fumée aujourd'hui",
+    "Note le déclencheur à chaque fois",
+    "Repère tes 3 pires déclencheurs"
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "POURQUOI TU TE BATS",
+   "sous_titre": "Tes raisons d'arrêter, et ce que tu t'offres avec le butin",
+   "texte": "Une guerre sans raison, ça se perd au premier coup dur. Le soir où l'envie te tabasse, ta volonté sera à plat. Ce qui tiendra la ligne, c'est ta raison. Alors on la choisit maintenant, à froid. Pas « parce que c'est mal ». Du concret : tes gosses, ton souffle, ta liberté, ton fric. Et le fric, justement : chaque paquet pas acheté part dans ta caisse de guerre. Choisis ce que tu t'offres avec. Un objectif que tu peux toucher.",
+   "mission": "Écris tes 3 raisons d'arrêter, la plus forte en premier. Puis choisis ce que tu t'offres avec l'argent gardé : un vrai truc, avec un prix.",
+   "checklist": [
+    "Écris tes 3 raisons d'arrêter",
+    "Choisis celle qui reviendra dans tes ordres",
+    "Choisis ce que tu t'offres avec l'argent gardé"
+   ]
+  },
+  {
+   "num": 3,
+   "titre": "CHOISIS TES ARMES",
+   "sous_titre": "Substituts, ordonnance ou mains nues : on s'équipe",
+   "texte": "Un soldat ne part pas au front sans équipement. Trois options. Les substituts nicotiniques : patch, gomme, pastille, spray. De la nicotine sans la fumée, le temps que tes réflexes crèvent. Les médicaments sur ordonnance : à voir avec ton médecin. Ou à mains nues : c'est ton droit. Mais retiens ma devise : à la dure, pas à mains nues. Se faire aider, c'est de la stratégie. Et la ligne stop-tabac existe : un conseiller au téléphone, gratuitement.",
+   "mission": "Choisis tes armes, puis va voir ton pharmacien ou ton médecin avant le Jour J. La dose, c'est son boulot. Pas le tien, pas le mien.",
+   "checklist": [
+    "Choisis : substituts, ordonnance ou mains nues",
+    "Passe voir ton pharmacien ou ton médecin",
+    "Note le numéro de la ligne stop-tabac"
+   ]
+  },
+  {
+   "num": 4,
+   "titre": "LE PLAN DE BATAILLE",
+   "sous_titre": "Une parade « si… alors… » pour tes 3 pires déclencheurs",
+   "texte": "Une envie, ça prévient pas. Si t'attends qu'elle soit là pour réfléchir, t'as déjà perdu : à chaud, ton cerveau négocie. Alors on décide à froid. Reprends tes 3 pires déclencheurs. Pour chacun, une parade en une ligne. « SI je bois mon café, ALORS je le bois debout, ailleurs. » « SI on me tend une clope, ALORS je dis non et je change de sujet. » Le jour où l'envie frappe, tu ne réfléchis pas. Tu exécutes le plan.",
+   "mission": "Fixe une parade « si… alors… » pour chacun de tes 3 pires déclencheurs. Une ligne chacun. Une action que tu peux faire en dix secondes.",
+   "checklist": [
+    "Reprends tes 3 pires déclencheurs",
+    "Fixe une parade « si… alors… » pour chacun",
+    "Relis ton plan à voix haute"
+   ]
+  },
+  {
+   "num": 5,
+   "titre": "RECRUTE TES ALLIÉS",
+   "sous_titre": "Préviens tes proches, active ton binôme",
+   "texte": "Une guerre, ça se gagne pas en solo. Tes proches vont le sentir passer : préviens-les avant. Annonce ta date et donne une consigne claire : on ne te propose plus jamais de clope. Même pour rire. Même en soirée. Les fumeurs autour de toi, tu leur demandes de fumer loin de toi. Sans t'excuser. Et tu te trouves un binôme : quelqu'un qui suit ta série dans l'app, qui peut m'envoyer te passer un savon quand tu flanches, et que t'as le droit d'appeler à minuit.",
+   "mission": "Annonce ton Jour J à 3 proches et demande-leur de ne plus jamais te proposer de clope. Puis choisis ton binôme.",
+   "checklist": [
+    "Annonce ton Jour J à 3 proches",
+    "Demande qu'on ne te propose plus de clope",
+    "Choisis ton binôme"
+   ]
+  },
+  {
+   "num": 6,
+   "titre": "NETTOIE LE TERRAIN",
+   "sous_titre": "Briquets, cendriers, odeurs, routines : place nette",
+   "texte": "Le Jour J, l'ennemi ne doit trouver aucune planque. Briquets, cendriers, paquet de secours caché dans la veste, la boîte à gants ou le fond du tiroir : le matin du Jour J, tout ça dégage. Ce sera ton premier ordre. Prévois aussi la grande lessive : vestes, housses, voiture. Une odeur, ça rappelle. Et casse tes routines dès maintenant : plus de clope dans la voiture ni à la maison. Tu fumes dehors, sans café, sans téléphone. Une clope privée de son rituel perd de son pouvoir.",
+   "mission": "Repère chaque briquet, cendrier et paquet planqué. Et dès aujourd'hui, plus une seule clope dans la voiture.",
+   "checklist": [
+    "Repère chaque briquet, cendrier et paquet planqué",
+    "Prévois la lessive : vestes, housses, voiture",
+    "Plus une clope dans la voiture ni à la maison"
+   ]
+  },
+  {
+   "num": 7,
+   "titre": "LA VEILLE DU JOUR J",
+   "sous_titre": "Dernière soirée, dernière clope, et au lit",
+   "texte": "Demain, c'est le Jour J. Ce soir, pas de fête d'adieu, pas de paquet fini en vitesse. Ta dernière clope, tu la fumes dehors, sans café, sans écran. Tu la regardes jusqu'au bout. Pas pour lui dire adieu : pour voir à quel point c'est rien. Puis tu l'écrases, et c'est fini. Ensuite, tu prépares ton matin : eau au frais, petit-déjeuner prévu, tes armes sur la table, un autre trajet. Et tu dors.",
+   "mission": "Écrase ta dernière clope. Prépare ton matin, pose tes armes sur la table, et au lit à l'heure. Demain, on attaque.",
+   "checklist": [
+    "Écrase ta dernière clope",
+    "Prépare ton matin : eau, petit-déj, trajet",
+    "Pose tes armes sur la table",
+    "Au lit à l'heure"
+   ]
+  }
+ ],
+ "reponses": [
+  {
+   "id": "irritable",
+   "theme": "manque",
+   "question": "Je suis à cran, je m'énerve pour un rien. C'est normal ?",
+   "reponse": "Oui. C'est le manque de nicotine, pas ta personnalité. Les symptômes arrivent dans les 24 heures, culminent vers le troisième jour, puis baissent sur 2 à 4 semaines. Ton cerveau gueule parce qu'on lui a coupé les vivres. Laisse-le gueuler. Toi, tu respires et tu tiens la ligne.",
+   "conseil": "Quand ça monte : sors marcher 5 minutes. Et préviens tes proches que t'es en guerre cette semaine.",
+   "sources": [
+    {
+     "titre": "stop-tabac.ch – Faire face au sevrage",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/faire-face-au-sevrage"
+    },
+    {
+     "titre": "NHS – Nicotine withdrawal",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/managing-nicotine-withdrawal-symptoms"
+    }
+   ]
+  },
+  {
+   "id": "duree_envie",
+   "theme": "manque",
+   "question": "Une envie, ça dure combien de temps ?",
+   "reponse": "Quelques minutes. Elle monte, elle frappe, puis elle retombe : en général, après 3 à 5 minutes, elle s'évapore. Elle reviendra, mais de moins en moins souvent au fil des semaines. Les 28 premiers jours sont les plus durs. Chaque envie que tu laisses crever sans céder, c'est une victoire de plus.",
+   "conseil": "Prépare ta riposte avant qu'elle frappe : un verre d'eau, 20 pompes, ou le SOS de l'appli.",
+   "sources": [
+    {
+     "titre": "stop-tabac.ch – Faire face au sevrage",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/faire-face-au-sevrage"
+    },
+    {
+     "titre": "NHS – Triggers and cravings",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/"
+    },
+    {
+     "titre": "NCI (cancer.gov) – Nicotine withdrawal",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    }
+   ]
+  },
+  {
+   "id": "quand_ca_passe",
+   "theme": "manque",
+   "question": "Quand est-ce que ça devient enfin plus facile ?",
+   "reponse": "Le plus dur est souvent derrière toi : les symptômes frappent le plus fort la première semaine, surtout les trois premiers jours. En moyenne, le gros du manque dure 3 à 4 semaines. Chez certains, plus longtemps, parfois quelques mois. Ensuite, il reste des envies isolées, plus rares et plus faibles. Celles-là se gèrent.",
+   "conseil": "Note ce que tu ressens aujourd'hui. Dans deux semaines, tu relis, et tu mesures le terrain gagné.",
+   "sources": [
+    {
+     "titre": "NHS – Nicotine withdrawal",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/managing-nicotine-withdrawal-symptoms"
+    },
+    {
+     "titre": "NCI (cancer.gov) – Nicotine withdrawal",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    }
+   ]
+  },
+  {
+   "id": "reves",
+   "theme": "manque",
+   "question": "Je rêve que je fume. Je vais craquer ?",
+   "reponse": "Non. Rêver qu'on fume, c'est un effet connu du sevrage. Dans une étude, un tiers des ex-fumeurs en faisaient dès les premières semaines, et ceux qui en faisaient tenaient plutôt mieux. Ton cerveau fait le ménage la nuit. Autre suspect : le patch 24 heures ou certains médicaments peuvent donner des rêves intenses.",
+   "conseil": "Cauchemars avec un patch 24 heures ? Demande au pharmacien si tu peux l'enlever la nuit.",
+   "sources": [
+    {
+     "titre": "Hajek & Belcher 1991 – Rêves de cigarette",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/1757662/"
+    },
+    {
+     "titre": "CDC – How to use a nicotine patch",
+     "url": "https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/quit-smoking-medications/how-to-use-quit-smoking-medicines/how-to-use-a-nicotine-patch.html"
+    }
+   ]
+  },
+  {
+   "id": "une_taffe",
+   "theme": "manque",
+   "question": "J'ai craqué sur une taffe. Tout est foutu ?",
+   "reponse": "Non. Une ou deux, c'est un faux pas. La rechute, c'est reprendre comme avant. Ta série repart peut-être à zéro. Toi, non : tu gardes ce que t'as appris et les jours gagnés. Beaucoup s'y reprennent à plusieurs fois avant de gagner. Le vrai danger, c'est le « foutu pour foutu ». Ce piège-là, tu le refuses.",
+   "conseil": "Jette ce qui traîne, note ce qui t'a fait tomber, et reprends le combat maintenant.",
+   "sources": [
+    {
+     "titre": "smokefree.gov – Slips and relapses",
+     "url": "https://smokefree.gov/challenges-when-quitting/stick-with-it/slips-relapses"
+    },
+    {
+     "titre": "stop-tabac.ch – La rechute",
+     "url": "https://stop-tabac.ch/rechutes"
+    }
+   ]
+  },
+  {
+   "id": "poids",
+   "theme": "corps",
+   "question": "Je vais prendre du poids ?",
+   "reponse": "Peut-être un peu, et c'est normal : la nicotine coupait l'appétit. La plupart des gens prennent quelques kilos, en général moins de 4 à 5. Les bénéfices de l'arrêt dépassent de loin ce risque. Et c'est pas une fatalité : de l'eau, 30 minutes de marche par jour, des en-cas sains. La peur de grossir ne doit pas te faire rallumer.",
+   "conseil": "Fais le plein de munitions anti-fringale : fruits, légumes à croquer, eau.",
+   "sources": [
+    {
+     "titre": "NHS – What happens when you quit",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/what-could-happen-when-you-quit-smoking"
+    },
+    {
+     "titre": "NCI (cancer.gov) – Nicotine withdrawal",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    },
+    {
+     "titre": "stop-tabac.ch – Contrôler son poids",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/controler-son-poids"
+    }
+   ]
+  },
+  {
+   "id": "sommeil",
+   "theme": "corps",
+   "question": "Je dors mal depuis que j'ai arrêté. Ça va durer ?",
+   "reponse": "Non. L'insomnie du sevrage dure en général moins d'une semaine. Ton cerveau réapprend à s'endormir sans sa dose. Coupe la caféine le soir, lâche les écrans avant de dormir, couche-toi tôt. Et si tu portes un patch 24 heures, il peut aussi jouer sur ton sommeil.",
+   "conseil": "Ce soir : pas de café, téléphone hors de la chambre. Patch 24 heures : demande au pharmacien pour la nuit.",
+   "sources": [
+    {
+     "titre": "stop-tabac.ch – Faire face au sevrage",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/faire-face-au-sevrage"
+    },
+    {
+     "titre": "CDC – How to use a nicotine patch",
+     "url": "https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/quit-smoking-medications/how-to-use-quit-smoking-medicines/how-to-use-a-nicotine-patch.html"
+    }
+   ]
+  },
+  {
+   "id": "toux",
+   "theme": "corps",
+   "question": "Je tousse plus qu'avant. C'est grave ?",
+   "reponse": "En général, non : tes poumons évacuent le mucus et les saletés laissés par la fumée. C'est passager. Mais tu consultes si la toux dure plus de 3 semaines. Et tout de suite si tu craches du sang, si t'as du mal à respirer ou mal à la poitrine.",
+   "conseil": "Bois beaucoup d'eau, marche dehors, et note depuis quand tu tousses.",
+   "sources": [
+    {
+     "titre": "NHS – What happens when you quit",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/what-could-happen-when-you-quit-smoking"
+    },
+    {
+     "titre": "NHS – Cough",
+     "url": "https://www.nhs.uk/conditions/cough/"
+    },
+    {
+     "titre": "stop-tabac.ch – Faire face au sevrage",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/faire-face-au-sevrage"
+    }
+   ]
+  },
+  {
+   "id": "constipation",
+   "theme": "corps",
+   "question": "Constipation depuis l'arrêt : c'est normal ?",
+   "reponse": "Oui, c'est un effet connu du sevrage : ton intestin doit se réhabituer à tourner sans nicotine. Ça dure en général 3 à 4 semaines. Ta riposte : beaucoup d'eau, des fibres (fruits, légumes, céréales complètes) et du mouvement chaque jour.",
+   "conseil": "Aujourd'hui : un grand verre d'eau à chaque repas, un fruit de plus, 20 minutes de marche. Si ça dure ou fait mal : médecin.",
+   "sources": [
+    {
+     "titre": "stop-tabac.ch – Faire face au sevrage",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/faire-face-au-sevrage"
+    },
+    {
+     "titre": "NCI (cancer.gov) – Nicotine withdrawal",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    }
+   ]
+  },
+  {
+   "id": "vertiges",
+   "theme": "corps",
+   "question": "J'ai la tête qui tourne. C'est le sevrage ?",
+   "reponse": "Ça peut. Vertiges et maux de tête arrivent parfois au début, et les vertiges passent en général en 1 ou 2 jours. Assieds-toi, respire lentement, bois de l'eau. Attention : sous substituts, si t'as aussi nausées, sueurs ou faiblesse, c'est peut-être trop de nicotine. Parles-en au pharmacien.",
+   "conseil": "Malaise ou douleur dans la poitrine : tu appelles les urgences, sans attendre.",
+   "sources": [
+    {
+     "titre": "stop-tabac.ch – Faire face au sevrage",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/faire-face-au-sevrage"
+    },
+    {
+     "titre": "stop-tabac.ch – Gommes",
+     "url": "https://stop-tabac.ch/faits/substituts-nicotiniques-et-medicaments/substituts-nicotiniques/les-gommes-a-macher-a-la-nicone"
+    },
+    {
+     "titre": "NCI (cancer.gov) – Nicotine withdrawal",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    }
+   ]
+  },
+  {
+   "id": "cafe",
+   "theme": "corps",
+   "question": "Mon café me met les nerfs à vif. Pourquoi ?",
+   "reponse": "Parce que la fumée accélérait l'élimination de la caféine. Sans elle, la même tasse reste plus longtemps dans ton sang et frappe plus fort : nervosité, cœur qui s'emballe, nuits blanches. Tu crois que c'est le manque ? C'est peut-être juste ton café.",
+   "conseil": "Bois moins de café, ou passe au déca. Et casse le rituel : bois-le ailleurs, sans pause clope.",
+   "sources": [
+    {
+     "titre": "La Revue du Praticien 2025 – Interactions",
+     "url": "https://www.larevuedupraticien.fr/outil/tabagisme-interactions-medicamenteuses-cliniquement-significatives"
+    },
+    {
+     "titre": "SPS (NHS) – Interactions with smoking",
+     "url": "https://www.sps.nhs.uk/articles/managing-specific-interactions-with-smoking/"
+    },
+    {
+     "titre": "NHS – Triggers and cravings",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/"
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "theme": "corps",
+   "question": "Pourquoi je suis à plat depuis que j'ai arrêté ?",
+   "reponse": "Parce que ton corps a perdu son coup de fouet chimique et doit retrouver son propre rythme. La fatigue fait partie du sevrage et passe en général en 2 à 4 semaines. C'est pas de la faiblesse. C'est un chantier en cours.",
+   "conseil": "Coup de barre : 10 minutes de marche dehors, un grand verre d'eau, et au lit plus tôt ce soir.",
+   "sources": [
+    {
+     "titre": "stop-tabac.ch – Faire face au sevrage",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/faire-face-au-sevrage"
+    },
+    {
+     "titre": "NCI (cancer.gov) – Nicotine withdrawal",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    }
+   ]
+  },
+  {
+   "id": "faim",
+   "theme": "corps",
+   "question": "J'ai faim tout le temps. C'est le sevrage ?",
+   "reponse": "Oui. La nicotine agissait comme un coupe-faim. Sans elle, l'appétit remonte, et la bouffe peut devenir un refuge quand les émotions cognent. Les fringales durent en général quelques semaines. Ton corps te trahit pas : il se recale.",
+   "conseil": "Arme ton frigo : légumes à croquer, fruits, eau. Avant de manger, demande-toi : faim, ou envie ?",
+   "sources": [
+    {
+     "titre": "stop-tabac.ch – Contrôler son poids",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/controler-son-poids"
+    },
+    {
+     "titre": "stop-tabac.ch – Faire face au sevrage",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/faire-face-au-sevrage"
+    }
+   ]
+  },
+  {
+   "id": "deprime",
+   "theme": "tete",
+   "question": "J'ai le moral à zéro depuis que j'ai arrêté.",
+   "reponse": "Ça arrive : un moral en baisse fait partie du sevrage et remonte souvent en quelques semaines. À long terme, arrêter fait plutôt baisser l'anxiété et la déprime. Mais si c'est lourd, si ça dure, ou si t'as des idées noires, t'en parles maintenant. Demander de l'aide, c'est un ordre, pas une faiblesse.",
+   "conseil": "Appelle une ligne d'écoute : les numéros sont juste en dessous. Dépression passée ou médicament pour arrêter ? Préviens ton médecin.",
+   "sources": [
+    {
+     "titre": "NHS – What happens when you quit",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/what-could-happen-when-you-quit-smoking"
+    },
+    {
+     "titre": "NCI (cancer.gov) – Nicotine withdrawal",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    },
+    {
+     "titre": "Cochrane 2021 – Arrêt et santé mentale",
+     "url": "https://www.phc.ox.ac.uk/news/stopping-smoking-is-linked-to-improved-mental-health-finds-cochrane-review"
+    }
+   ]
+  },
+  {
+   "id": "concentration",
+   "theme": "tete",
+   "question": "J'arrive plus à me concentrer. Ça revient ?",
+   "reponse": "Oui, ça revient. Ton cerveau réapprend à tourner sans nicotine : la concentration est surtout touchée les deux premières semaines, et ça passe en général en 2 à 4 semaines. Ce brouillard, c'est la dépendance qui fait ses valises.",
+   "conseil": "Découpe : 25 minutes de boulot, 5 de pause, de l'eau, de l'air. Une tâche à la fois.",
+   "sources": [
+    {
+     "titre": "stop-tabac.ch – Faire face au sevrage",
+     "url": "https://stop-tabac.ch/arreter-avec-succes/faire-face-au-sevrage"
+    },
+    {
+     "titre": "NHS – Nicotine withdrawal",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/managing-nicotine-withdrawal-symptoms"
+    }
+   ]
+  },
+  {
+   "id": "ennui",
+   "theme": "tete",
+   "question": "Je m'ennuie, et l'envie revient. Normal ?",
+   "reponse": "Oui. L'ennui est un déclencheur classique : ton cerveau réclame le petit coup d'excitation que la nicotine lui donnait. Un esprit qui glande, c'est là que la dépendance s'installe. La parade : prévoir des activités et occuper tes mains.",
+   "conseil": "Écris ta liste de 5 trucs de 5 minutes : pompes, énigme, marche, appel à un pote, rangement. L'ennui pointe ? Tu en dégaines un.",
+   "sources": [
+    {
+     "titre": "NCI (cancer.gov) – Nicotine withdrawal",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    },
+    {
+     "titre": "NHS – Triggers and cravings",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/"
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "theme": "tete",
+   "question": "La clope me calmait. Je fais comment sans ?",
+   "reponse": "Elle te calmait pas vraiment : elle calmait le manque qu'elle avait elle-même créé. Quand la nicotine retombe, le manque donne irritabilité et anxiété, qu'on prend pour du stress. Passé le cap des envies, souvent vers 4 semaines, l'anxiété baisse en général.",
+   "conseil": "Stress qui monte : inspire 4 secondes, bloque 5, expire 6. Trois fois. Puis attaque UN problème.",
+   "sources": [
+    {
+     "titre": "NHS – Smoking, stress and mental health",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/why-quit-smoking/the-truth-about-smoking-stress-and-mental-health"
+    },
+    {
+     "titre": "Cochrane 2021 – Arrêt et santé mentale",
+     "url": "https://www.phc.ox.ac.uk/news/stopping-smoking-is-linked-to-improved-mental-health-finds-cochrane-review"
+    },
+    {
+     "titre": "NHS – Triggers and cravings",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/"
+    },
+    {
+     "titre": "NHS – How to quit vaping",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/vaping-to-quit-smoking/how-to-quit-vaping"
+    }
+   ]
+  },
+  {
+   "id": "alcool",
+   "theme": "pieges",
+   "question": "Je peux boire un verre ?",
+   "reponse": "Tu peux. Mais l'alcool affaiblit ton contrôle et rend les envies plus dures à repousser. Pour beaucoup, c'est le piège le plus vicieux des premières semaines. Le NHS conseille même des boissons sans alcool pendant les 28 premiers jours.",
+   "conseil": "Ce mois-ci : sans alcool, ou alors peu, loin de ceux qui fument ou vapotent, avec un plan de sortie.",
+   "sources": [
+    {
+     "titre": "NHS – Triggers and cravings",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/"
+    },
+    {
+     "titre": "NCI (cancer.gov) – Nicotine withdrawal",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    },
+    {
+     "titre": "sante.fr – Arrêter de fumer",
+     "url": "https://www.sante.fr/node/2055445"
+    }
+   ]
+  },
+  {
+   "id": "soiree",
+   "theme": "pieges",
+   "question": "Une soirée arrive. Comment je tiens ?",
+   "reponse": "Une soirée, c'est trois pièges : l'alcool, les autres qui fument ou vapotent, l'habitude. Prépare ta phrase : « Non merci, j'ai arrêté. » Reste près de ceux qui n'y touchent pas, garde un verre sans alcool en main, et évite le balcon. Rien ne t'oblige à rester jusqu'au bout.",
+   "conseil": "Avant d'y aller : ta phrase de refus, ton verre sans alcool, ton heure de départ.",
+   "sources": [
+    {
+     "titre": "NHS – Triggers and cravings",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/"
+    },
+    {
+     "titre": "NCI (cancer.gov) – Nicotine withdrawal",
+     "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet"
+    }
+   ]
+  },
+  {
+   "id": "juste_une",
+   "theme": "pieges",
+   "question": "Une seule, ça compte vraiment ?",
+   "reponse": "OUI. La règle des pros, c'est « pas une seule taffe », et elle donne de meilleurs résultats. Dans une étude, la grande majorité de ceux qui avaient fumé, même un peu, la deuxième semaine fumaient encore six mois plus tard. « Juste une », c'est le mensonge préféré de la dépendance.",
+   "conseil": "On t'en propose une : « Non. J'ai arrêté. » Et tu changes de place.",
+   "sources": [
+    {
+     "titre": "NCSCT – Not a puff rule",
+     "url": "https://www.ncsct.co.uk/publications/not_a_puff_rule"
+    },
+    {
+     "titre": "Kenford et al. 1994 (JAMA)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/8301790/"
+    }
+   ]
+  },
+  {
+   "id": "entourage",
+   "theme": "pieges",
+   "question": "Comment je mets mes proches dans le coup ?",
+   "reponse": "Annonce-le clairement, et surtout dis-leur quoi faire. Ne pas fumer ni vapoter devant toi, ne jamais t'en proposer, te soutenir quand ça tangue. Le soutien des proches peut rendre l'arrêt plus facile. Ceux qui fument ou vapotent autour de toi n'ont pas à arrêter. Ils ont juste à respecter ta ligne.",
+   "conseil": "Aujourd'hui, envoie un message à trois proches : ce qui t'aide, et ce qui te plombe.",
+   "sources": [
+    {
+     "titre": "smokefree.gov – Ask for help",
+     "url": "https://smokefree.gov/quitting-smoking/ask-help"
+    },
+    {
+     "titre": "NHS – Triggers and cravings",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/"
+    }
+   ]
+  },
+  {
+   "id": "triche",
+   "theme": "arsenal",
+   "question": "Prendre des substituts, c'est tricher ?",
+   "reponse": "Non. C'est s'armer. Toutes les formes autorisées augmentent les chances d'arrêter, et les preuves sont solides. Presque tous les dégâts de la cigarette viennent de la fumée, pas de la nicotine : les substituts t'en donnent sans le goudron ni le monoxyde de carbone. Beaucoup d'échecs viennent de substituts mal utilisés.",
+   "conseil": "Fais régler forme et dosage par ton pharmacien, puis tu t'en sers vraiment. Pas à moitié.",
+   "sources": [
+    {
+     "titre": "Cochrane 2018 – Substituts nicotiniques",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29852054/"
+    },
+    {
+     "titre": "NHS – Nicotine replacement (NRT)",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/quit-with-nicotine-replacement-therapies-nrt/"
+    },
+    {
+     "titre": "PHE (gov.uk) – Nicotine et cancer",
+     "url": "https://www.gov.uk/government/news/four-in-10-smokers-incorrectly-think-nicotine-causes-cancer"
+    },
+    {
+     "titre": "sante.fr – Les aides à l'arrêt",
+     "url": "https://www.sante.fr/node/8055439"
+    },
+    {
+     "titre": "NCSCT 2026 – Arrêter la vape",
+     "url": "https://www.ncsct.co.uk/library/view/pdf/Support-and-treatment-for-dependence-on-nicotine-vapes.pdf"
+    }
+   ]
+  },
+  {
+   "id": "enceinte",
+   "theme": "arsenal",
+   "question": "Je suis enceinte. Je peux utiliser des substituts ?",
+   "reponse": "D'abord : arrêter aide toi et ton bébé à tout moment de la grossesse, même tard. Les substituts sont possibles pendant la grossesse, toujours avec l'avis d'une sage-femme, d'un médecin ou d'un pharmacien. Les médicaments sans nicotine sur ordonnance sont déconseillés pendant la grossesse. Personne ne te demande de faire ça sans aide.",
+   "conseil": "Appelle ta sage-femme ou ton médecin cette semaine. En France, la sage-femme peut prescrire les substituts.",
+   "sources": [
+    {
+     "titre": "NHS – Stop smoking in pregnancy",
+     "url": "https://www.nhs.uk/pregnancy/keeping-well/stop-smoking/"
+    },
+    {
+     "titre": "sante.fr – Grossesse et tabac",
+     "url": "https://www.sante.fr/node/1871137"
+    },
+    {
+     "titre": "ANSM – Substituts et grossesse",
+     "url": "https://ansm.sante.fr/dossiers-thematiques/medicaments-et-grossesse/traitements-de-substitution-nicotinique-pendant-la-grossesse"
+    },
+    {
+     "titre": "sante.fr – Arrêter de fumer",
+     "url": "https://www.sante.fr/node/2055445"
+    },
+    {
+     "titre": "Anses 2026 – Vapoter : quels risques ?",
+     "url": "https://www.anses.fr/fr/content/vapoter-quels-risques-pour-la-sante"
+    }
+   ]
+  },
+  {
+   "id": "vape_pour_arreter",
+   "theme": "vape",
+   "question": "La vape, ça aide vraiment à arrêter de fumer ?",
+   "reponse": "Ça peut. Chez les fumeurs, la vape avec nicotine aide plus que les substituts classiques : conclusion solide de la revue Cochrane. Mais ce n'est pas un médicament testé, et elle n'est pas sans risque : l'OFSP et l'Anses sont clairs là-dessus. Si tu t'en sers, c'est zéro clope à côté : fumer et vapoter, ça cumule les dégâts.",
+   "conseil": "Fixe dès maintenant le jour où tu lâcheras aussi la vape. Et écris-le.",
+   "sources": [
+    {
+     "titre": "Cochrane 2026 – E-cigarettes",
+     "url": "https://www.cochrane.org/CD010216"
+    },
+    {
+     "titre": "OFSP – Cigarettes électroniques",
+     "url": "https://www.bag.admin.ch/fr/consequences-des-cigarettes-electroniques-sur-la-sante"
+    },
+    {
+     "titre": "Anses 2026 – Vapoter : quels risques ?",
+     "url": "https://www.anses.fr/fr/content/vapoter-quels-risques-pour-la-sante"
+    },
+    {
+     "titre": "OMS – E-cigarettes",
+     "url": "https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes"
+    },
+    {
+     "titre": "NHS – Vaping to quit smoking",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/vaping-to-quit-smoking/"
+    },
+    {
+     "titre": "NHS – How to quit vaping",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/vaping-to-quit-smoking/how-to-quit-vaping"
+    }
+   ]
+  }
+ ],
+ "arsenal": {
+  "intro": "À la dure, pas à mains nues. Tu vas en baver, mais personne ne t'oblige à y aller sans armes. Substituts, médicaments, conseiller au téléphone : bien utilisés, ils augmentent tes chances d'arrêter. C'est pas de la triche, c'est de la stratégie. Choisis tes armes avec ton pharmacien ou ton médecin.",
+  "armes": [
+   {
+    "nom": "Patch",
+    "quoi": "Il diffuse la nicotine lentement à travers la peau, toute la journée. Le tir de couverture qui tient le manque à distance.",
+    "comment": "Colle-le le matin sur une peau propre, sèche, sans poils, et change d'endroit chaque jour. Version 16 h (tu l'enlèves au coucher) ou 24 h. Cauchemars avec le 24 h : demande au pharmacien.",
+    "pour_qui": "Pour une dépendance installée qui a besoin d'une base stable. Encore plus efficace avec une forme rapide en renfort."
+   },
+   {
+    "nom": "Gomme",
+    "quoi": "Gomme à mâcher à la nicotine. Une forme rapide : tu la dégaines quand l'envie attaque.",
+    "comment": "Mâche lentement jusqu'au goût fort ou au picotement, puis gare-la entre la joue et la gencive. Quand ça s'estompe, remâche. Ne bois pas juste avant ni pendant.",
+    "pour_qui": "Pour qui a besoin d'occuper sa mâchoire. À éviter en cas de brûlures d'estomac ou d'ulcères fréquents."
+   },
+   {
+    "nom": "Pastille",
+    "quoi": "Pastille à sucer, ou petit comprimé qui fond sous la langue. La nicotine passe par la muqueuse de la bouche.",
+    "comment": "Laisse fondre lentement, sans croquer ni avaler. Le comprimé sublingual reste sous la langue, sans le sucer. Ne fume pas et ne vapote pas en même temps.",
+    "pour_qui": "Pour qui veut une arme discrète, au bureau comme en réunion. Une bonne option si la gomme ne te va pas."
+   },
+   {
+    "nom": "Spray buccal",
+    "quoi": "Spray de nicotine pour la bouche. Une des formes qui agissent le plus vite sur l'envie.",
+    "comment": "Pulvérise directement dans la bouche dès que l'envie monte, et ne respire pas pendant la pulvérisation : la nicotine doit rester dans la bouche. En France, le spray n'est pas remboursé.",
+    "pour_qui": "Pour les envies brutales qui frappent d'un coup. Souvent en renfort du patch."
+   },
+   {
+    "nom": "Inhalateur",
+    "quoi": "Embout et cartouche de nicotine qui imitent le geste main-bouche. Plus vendu en Suisse depuis fin mars 2025, arrêt annoncé en France en 2025.",
+    "comment": "S'il en reste en stock dans ta pharmacie, fais-toi montrer comment l'utiliser. Sinon, remplace-le par le spray, la gomme ou la pastille.",
+    "pour_qui": "Pour qui regrette surtout le geste. Aujourd'hui, demande une alternative à ton pharmacien."
+   }
+  ],
+  "combo": "Le combo : le patch pour la base, plus une forme rapide (gomme, pastille, spray) quand l'envie attaque. Ensemble, ils font mieux qu'une seule forme. Fais valider par ton pharmacien ou ton médecin.",
+  "vape_pour_fumeurs": "La vape avec nicotine peut t'aider à lâcher la clope : selon Cochrane, mieux que les substituts. Mais pour l'OFSP, ce n'est pas une aide testée médicalement, et l'Anses rappelle qu'elle n'est pas sans risque. Si tu t'en sers : zéro clope à côté, et un plan pour sortir aussi de la vape.",
+  "pour_vapoteurs": "Pour arrêter la vape, la science est encore mince. Pistes : soutien par SMS (jeunes), un médicament sur ordonnance (preuves faibles, avec un médecin), substituts si forte dépendance, baisse progressive de la nicotine ou arrêt net. Règle n°1 : ne jamais repasser à la clope.",
+  "ou": {
+   "CH": "En pharmacie ou en droguerie, sans ordonnance : on t'y conseille sur la forme et le dosage. Pas remboursés par l'assurance de base ; certaines complémentaires participent, demande à ta caisse.",
+   "FR": "En pharmacie, avec ou sans ordonnance. Sur ordonnance (médecin, sage-femme, infirmier, dentiste, kiné), les substituts de la liste sont remboursés à 65 %, sprays exclus. Le pharmacien te conseille.",
+   "autre": "En pharmacie, selon les règles de ton pays. Demande au pharmacien ou au médecin la forme et le dosage qui te vont, et ce qui est remboursé chez toi."
+  },
+  "attention": "Parle d'abord à ton médecin si : tu es enceinte ou tu allaites ; t'as eu récemment un infarctus, un AVC ou des troubles du rythme ; tu prends un traitement au long cours : la fumée (pas la nicotine) accélère l'élimination de certains médicaments, et à l'arrêt leur dose peut devoir changer. Et le café frappera plus fort.",
+  "disclaimer": "Infos générales, pas un avis médical personnalisé. Pour choisir, doser ou combiner : ton pharmacien ou ton médecin. Urgence : 144 (CH), 15 (FR), 112.",
+  "sources": [
+   {
+    "nom": "Cochrane 2018 – Substituts nicotiniques",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29852054/"
+   },
+   {
+    "nom": "Cochrane – Doses, durées et formes des substituts (combinaison)",
+    "url": "https://cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013308.pub2"
+   },
+   {
+    "nom": "Cochrane 2026 – E-cigarettes pour arrêter de fumer",
+    "url": "https://www.cochrane.org/CD010216"
+   },
+   {
+    "nom": "Cochrane 2025 – Interventions pour arrêter de vapoter",
+    "url": "https://doi.org/10.1002/14651858.CD016058.pub2"
+   },
+   {
+    "nom": "NCSCT 2026 – Arrêter la vape",
+    "url": "https://www.ncsct.co.uk/library/view/pdf/Support-and-treatment-for-dependence-on-nicotine-vapes.pdf"
+   },
+   {
+    "nom": "OMS 2024 – Guide clinique pour arrêter le tabac",
+    "url": "https://www.who.int/news/item/02-07-2024-who-releases-first-ever-clinical-treatment-guideline-for-tobacco-cessation-in-adults"
+   },
+   {
+    "nom": "NHS – Nicotine replacement (NRT)",
+    "url": "https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/quit-with-nicotine-replacement-therapies-nrt/"
+   },
+   {
+    "nom": "stop-tabac.ch – Patchs",
+    "url": "https://stop-tabac.ch/faits/substituts-nicotiniques-et-medicaments/substituts-nicotiniques/les-patchs-a-la-nicotine"
+   },
+   {
+    "nom": "stop-tabac.ch – Gommes",
+    "url": "https://stop-tabac.ch/faits/substituts-nicotiniques-et-medicaments/substituts-nicotiniques/les-gommes-a-macher-a-la-nicone"
+   },
+   {
+    "nom": "stop-tabac.ch – Pastilles",
+    "url": "https://stop-tabac.ch/faits/substituts-nicotiniques-et-medicaments/substituts-nicotiniques/pastilles-a-la-nicotine"
+   },
+   {
+    "nom": "stop-tabac.ch – Microtabs",
+    "url": "https://stop-tabac.ch/faits/substituts-nicotiniques-et-medicaments/substituts-nicotiniques/nikotin-microtabs"
+   },
+   {
+    "nom": "stop-tabac.ch – Spray buccal",
+    "url": "https://stop-tabac.ch/faits/substituts-nicotiniques-et-medicaments/substituts-nicotiniques/spray-buccal-a-la-nicotine"
+   },
+   {
+    "nom": "stop-tabac.ch – Inhalateur",
+    "url": "https://stop-tabac.ch/faits/substituts-nicotiniques-et-medicaments/substituts-nicotiniques/nikotin-inhalator"
+   },
+   {
+    "nom": "Swissmedic – Catégories de remise",
+    "url": "https://www.swissmedic.ch/swissmedic/fr/home/news/specials/hmv4-ambvmedicrime-info/supply-categories.html"
+   },
+   {
+    "nom": "AT Suisse – Médicaments d'aide (remboursement)",
+    "url": "https://shop.addictionsuisse.ch/fr/tabak-nikotin/286-607-medicaments-favorisant-la-desaccoutumance-au-tabac.pdf"
+   },
+   {
+    "nom": "Vidal 2026 – Médicaments de 2e intention",
+    "url": "https://www.vidal.fr/actualites/37891-sevrage-tabagique-quelle-place-pour-les-medicaments-de-seconde-intention.html"
+   },
+   {
+    "nom": "BDPM – Inhaleur (arrêt de commercialisation)",
+    "url": "https://base-donnees-publique.medicaments.gouv.fr/extrait.php?specid=60772526"
+   },
+   {
+    "nom": "sante.fr – Les aides à l'arrêt",
+    "url": "https://www.sante.fr/node/8055439"
+   },
+   {
+    "nom": "sante.fr – Arrêter de fumer (prescripteurs)",
+    "url": "https://www.sante.fr/node/2055445"
+   },
+   {
+    "nom": "e-sante.fr 2026 – Remboursement des substituts",
+    "url": "https://www.e-sante.fr/mois-sans-tabac-2026-quelles-aides-gratuites-et-quels-traitements-rembourses/actualite/615207"
+   },
+   {
+    "nom": "OFSP – Cigarettes électroniques",
+    "url": "https://www.bag.admin.ch/fr/consequences-des-cigarettes-electroniques-sur-la-sante"
+   },
+   {
+    "nom": "Anses 2026 – Vapoter : quels risques ?",
+    "url": "https://www.anses.fr/fr/content/vapoter-quels-risques-pour-la-sante"
+   },
+   {
+    "nom": "NHS – How to quit vaping",
+    "url": "https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/vaping-to-quit-smoking/how-to-quit-vaping"
+   },
+   {
+    "nom": "SPS (NHS) – Interactions with smoking",
+    "url": "https://www.sps.nhs.uk/articles/managing-specific-interactions-with-smoking/"
+   },
+   {
+    "nom": "La Revue du Praticien 2025 – Interactions",
+    "url": "https://www.larevuedupraticien.fr/outil/tabagisme-interactions-medicamenteuses-cliniquement-significatives"
+   },
+   {
+    "nom": "Notice patch nicotinique (précautions)",
+    "url": "https://www.pharmaleo.fr/notice/nicotinell-tts-14mg-24h.pdf"
+   },
+   {
+    "nom": "CDC – How to use a nicotine patch",
+    "url": "https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/quit-smoking-medications/how-to-use-quit-smoking-medicines/how-to-use-a-nicotine-patch.html"
+   }
+  ]
+ },
+ "renfort": {
+  "lignes": {
+   "CH": {
+    "nom": "Ligne stop-tabac",
+    "tel": "0848 000 181",
+    "tel_uri": "+41848000181",
+    "horaires": "Lun–ven, 11 h–19 h. Français, allemand, italien, anglais. Conseil gratuit ; l'appel au 0848 est facturé par ton opérateur (env. 8 ct./min depuis un fixe). Rappel gratuit sur demande via stop-tabac.ch.",
+    "web": "https://stop-tabac.ch"
+   },
+   "FR": {
+    "nom": "Tabac info service",
+    "tel": "39 89",
+    "tel_uri": "3989",
+    "horaires": "Lun–sam, 8 h–20 h. Accompagnement gratuit par des tabacologues, appel non surtaxé.",
+    "web": "https://www.tabac-info-service.fr"
+   },
+   "BE": {
+    "nom": "Tabacstop",
+    "tel": "0800 111 00",
+    "tel_uri": "+3280011100",
+    "horaires": "Lun–ven, 15 h–19 h. Tabacologues, pour arrêter de fumer ou de vapoter.",
+    "web": "https://www.tabacstop.be"
+   },
+   "LU": {
+    "nom": "Programme d'aide au sevrage tabagique",
+    "tel": "8002 6767",
+    "tel_uri": "+35280026767",
+    "horaires": "Numéro gratuit du ministère de la Santé, horaires non publiés. Ton médecin peut t'inscrire au programme, avec médicaments en partie remboursés par la CNS.",
+    "web": "https://www.maviesanstabac.lu"
+   },
+   "CA": {
+    "nom": "Ligne d'aide pour cesser de fumer (Santé Canada)",
+    "tel": "1-866-366-3667",
+    "tel_uri": "+18663663667",
+    "horaires": "Te met en lien avec le service de ta province ou de ton territoire. Horaires selon la province.",
+    "web": "https://www.canada.ca/en/health-canada/services/smoking-tobacco/quit-smoking/provincial-territorial-services.html"
+   }
+  },
+  "detresse": {
+   "CH": {
+    "nom": "La Main Tendue (24 h/24)",
+    "tel": "143",
+    "tel_uri": "143"
+   },
+   "FR": {
+    "nom": "3114 · Prévention du suicide (24 h/24, gratuit)",
+    "tel": "3114",
+    "tel_uri": "3114"
+   },
+   "BE": {
+    "nom": "Centre de Prévention du Suicide (24 h/24, gratuit)",
+    "tel": "0800 32 123",
+    "tel_uri": "+3280032123"
+   },
+   "CA": {
+    "nom": "9-8-8 · Ligne d'aide en cas de crise de suicide (appel ou texto, 24/7)",
+    "tel": "988",
+    "tel_uri": "988"
+   }
+  },
+  "urgences": {
+   "CH": "144",
+   "FR": "15",
+   "CA": "911",
+   "autre": "112"
+  }
+ },
+ "classes_intro": "Avant le Jour J, tu fais tes Classes. Sept leçons : l'ennemi, tes raisons, tes armes, ton plan, tes alliés, ton terrain, la veille. D'ici là, tu touches encore à ton poison. Mais fini le pilote automatique. Le Jour J, on n'improvise pas : on exécute."
+}

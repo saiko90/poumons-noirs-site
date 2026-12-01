@@ -435,3 +435,85 @@ p { margin: 0 0 1em; }
   .noel-video { width: min(80%, 330px); margin: .4rem 0 2.8rem; }
 }
 @media (max-width: 480px) { .noel-rabais { flex-direction: column; align-items: flex-start; } .noel-ordre dl { grid-template-columns: 1fr; gap: 0; } .noel-ordre dd { margin-bottom: .6rem; } }
+
+/* ---------- Liens vers le guide (accueil) ---------- */
+.prog-lien { display: inline-block; margin: .5rem 1.3rem 0 0; font-weight: 700; color: var(--sang-fonce); }
+.pertes-lien { margin: 1.8rem 0 0; }
+.pertes-lien a, .sombre .questions-lien a { color: var(--kaki); }
+.section.pertes-seule { padding-top: .4rem; }
+
+/* ---------- Guide du Sergent ---------- */
+.guide-tete { padding: 7.4rem 0 clamp(2.4rem, 5vw, 3.6rem); background: radial-gradient(ellipse 50% 90% at 92% 0%, rgba(193, 18, 31, .3), transparent 70%), var(--noir); }
+.guide-tete h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); line-height: .92; max-width: 15ch; }
+.guide-chapeau { max-width: 44rem; margin: 1.4rem 0 0; font-size: 1.18rem; color: #d9d3c3; }
+.guide-maj { margin: 1rem 0 0; font-size: .9rem; color: var(--gris); }
+.fil { margin: 0 0 1.5rem; font-size: .92rem; color: var(--gris); }
+.fil a { color: var(--kaki); }
+.fil span[aria-hidden] { margin: 0 .3rem; }
+.guide-corps { padding-block: clamp(2.8rem, 6vw, 4.6rem); }
+.guide-corps > * { max-width: 46rem; }
+.guide h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1; margin: 2.8rem 0 1rem; }
+.guide-corps > h2:first-child, .guide-corps > section:first-child h2 { margin-top: 0; }
+.guide h3 { font-size: 1.28rem; line-height: 1.15; margin: 0 0 .6rem; }
+.guide a { color: var(--sang-fonce); }
+.qr, .arme { padding: 1.4rem 0 .3rem; border-top: 1px dashed rgba(28, 26, 21, .4); }
+.ordre-sergent { margin: 0 0 1em; padding: .7rem 1rem; border-left: 5px solid var(--sang); background: rgba(193, 18, 31, .07); }
+.ordre-sergent b { margin-right: .35rem; color: var(--sang-fonce); }
+.sources { font-size: .86rem; line-height: 1.5; color: var(--encre-douce); }
+.guide .sources a { color: inherit; }
+.etapes { margin: 0 0 1.2rem; padding-left: 1.7rem; display: grid; gap: .7rem; }
+.etapes li::marker { font-weight: 700; color: var(--sang); }
+.chrono { list-style: none; margin: 0 0 1.6rem; padding: 0 0 0 1.4rem; border-left: 3px solid var(--encre); display: grid; gap: .9rem; }
+.chrono li { position: relative; }
+.chrono li::before { content: ""; position: absolute; left: calc(-1.4rem - 9.5px); top: .42rem; width: 16px; height: 16px; border-radius: 50%; background: var(--sang); border: 3px solid var(--papier); }
+.chrono strong { display: block; }
+.urgence { margin: 1.2rem 0 1.6rem; padding: 1rem 1.2rem; border: 3px solid var(--sang); background: rgba(255, 255, 255, .28); }
+.urgence p { margin: 0 0 .5rem; }
+.urgence ul { margin: 0; padding-left: 1.2rem; }
+.urgence a { font-weight: 700; }
+.classe { padding: 2.2rem 0 1rem; border-top: 2px solid var(--encre); }
+.classe:first-child { padding-top: 0; border-top: 0; }
+.guide .classe h2 { margin-top: 0; }
+.classe-num { color: var(--sang); }
+.classe-sous { font-weight: 700; color: var(--encre-douce); }
+.cases { list-style: none; margin: 0 0 1em; padding: 0; }
+.cases li { position: relative; margin: .3rem 0; padding-left: 2.6rem; }
+.cases li::before { content: "[ ]"; position: absolute; left: 0; font-weight: 700; }
+.ou { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.4rem; margin: 0 0 1em; }
+.ou dt, .ligne-aide dt { font-weight: 700; }
+.ou dd { margin: 0; }
+.lignes-aide { display: grid; gap: 1.1rem; margin: 0 0 1.6rem; }
+.ligne-aide dd { margin: .2rem 0 0; }
+.guide .ligne-aide .tel { display: inline-block; margin-right: .4rem; font: 700 1.35rem/1.2 var(--stencil); color: var(--sang-fonce); text-decoration: none; }
+.guide-avert { margin-top: 2.6rem; padding: .9rem 1.1rem; border: 2px solid var(--encre); font-size: .95rem; font-weight: 700; }
+.guide-cartes { display: grid; border-bottom: 1px dashed rgba(28, 26, 21, .4); }
+.guide .guide-carte { display: block; position: relative; padding: 1.5rem 0 1.4rem 2.5rem; border-top: 1px dashed rgba(28, 26, 21, .4); color: var(--encre); text-decoration: none; }
+.guide-carte::before { content: "\2715"; position: absolute; left: 0; top: 1.72rem; font: 700 1.25rem/1 var(--machine); color: var(--sang); }
+.guide .guide-carte h2 { margin: 0 0 .45rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.guide-carte p { margin: 0; color: var(--encre-douce); }
+.guide-carte:hover h2, .guide-carte:focus-visible h2 { color: var(--sang-fonce); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+.guide-cta { padding-block: clamp(3rem, 7vw, 5rem); }
+.guide-cta-grille { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: center; }
+.guide-cta img { width: clamp(130px, 20vw, 230px); height: auto; }
+.guide-cta h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+.guide-cta p { max-width: 36rem; margin: 1rem 0 1.4rem; color: #cfc9ba; }
+.guide-suite { padding-block: clamp(2.4rem, 5vw, 3.4rem); border-top: 1px solid rgba(230, 225, 211, .14); }
+.guide-suite h2 { margin-bottom: 1.1rem; font-size: 1.5rem; }
+.guide-suite ul { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin: 0; padding: 0; list-style: none; }
+.guide-suite a { color: var(--kaki); }
+@media (max-width: 600px) {
+  .guide-cta-grille { grid-template-columns: 1fr; }
+  .guide-cta img { width: 150px; }
+  .ou { grid-template-columns: 1fr; gap: 0; }
+  .ou dd { margin-bottom: .7rem; }
+}
+.guide-tete { position: relative; overflow: hidden; }
+.guide-tete .cadre { position: relative; }
+.guide-visage { position: absolute; right: 0; bottom: calc(-1 * clamp(2.4rem, 5vw, 3.6rem)); width: clamp(230px, 22vw, 320px); height: auto; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .65)); }
+@media (max-width: 1099px) { .guide-visage { display: none; } }
+.guide-cta img[src*="cadeau"] { width: clamp(150px, 18vw, 220px); }
+/* La barre ne passe jamais sur deux lignes : les liens de section les moins utiles partent d'abord */
+.barre nav a { white-space: nowrap; }
+@media (max-width: 1239px) { .barre .liens-sections a[href="#mission-section"], .barre .liens-sections a[href="#medias"] { display: none; } }
+@media (max-width: 1079px) { .barre .liens-sections a[href="#pertes-section"] { display: none; } }
+#programme { overflow-x: clip; }
