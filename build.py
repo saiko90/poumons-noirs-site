@@ -305,6 +305,9 @@ if PLAY_EN_LIGNE:
         TXT[_l].update(_maj)
         TXT[_l]["faq"] = [FAQ_SORTIE[_l].get(q, (q, r)) for q, r in TXT[_l]["faq"]]
     TXT["fr"]["noelInfos"] = [(t, "Dans l'appli, sur Google Play.") if t == "Où" else (t, v) for t, v in TXT["fr"]["noelInfos"]]
+    # Plus de champ e-mail sous le vote iPhone : le message ne renvoie plus vers la liste d'attente.
+    TXT["fr"]["js"]["voteIosOk"] = "Vote iPhone compté. Plus il y a de votes, plus la version iPhone arrive vite."
+    TXT["en"]["js"]["voteIosOk"] = "iPhone vote counted. The more votes, the sooner the iPhone version comes."
 
 
 def lien_play(l, ou):
