@@ -68,7 +68,7 @@ def pages(b):
         if b.PLAY_EN_LIGNE:
             titre, texte, bouton, lien = ("Le Sergent est sur Google Play",
                                           "Sur Android. Le SOS, les Classes et l'Arsenal sont gratuits, pour toujours. Le programme complet s'essaie 7 jours.",
-                                          "Télécharger sur Google Play", b.PLAY_URL)
+                                          "Télécharger sur Google Play", b.lien_play("fr", "guide"))
         else:
             titre, texte, bouton, lien = (f"Le Sergent sort le {b.date_courte('fr').rsplit(' ', 1)[0]}",
                                           f"Sur Android, le {b.date_longue('fr')}. Signe ton ordre : tu reçois un e-mail le jour de la sortie.",

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Construit le site Opération Poumons Noirs (FR + EN) dans site/."""
 import html, json, os, re, sys
+from urllib.parse import quote
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
@@ -17,7 +18,7 @@ LANCEMENT = date(2026, 12, 4)
 
 # Google Play : passe PLAY_EN_LIGNE à True dès que la fiche est publique (les boutons du guide mènent alors au Play Store).
 PLAY_URL = "https://play.google.com/store/apps/details?id=ch.swissdigitalstudio.poumonsnoirs"
-PLAY_EN_LIGNE = False
+PLAY_EN_LIGNE = True
 
 e = html.escape
 
@@ -266,6 +267,50 @@ TXT = {
     },
 }
 
+# ─────────── Après la sortie sur Google Play (PLAY_EN_LIGNE = True) ───────────
+# Le compte à rebours et la liste d'attente laissent la place au bouton Google Play ; le vote iPhone reste.
+SORTIE_TXT = {
+    "fr": {
+        "desc": "Le Sergent Noclope, un sergent instructeur dans ta poche pour arrêter de fumer ou de vapoter : 365 ordres vocaux, des appels vidéo quand tu craques, un SOS contre les envies et zéro pitié. Sur Google Play, pour Android.",
+        "dispoGros": "Disponible", "dispo": "sur Google Play, pour Android.",
+        "barreCta": "Télécharger l'appli", "barreCtaCourt": "Installer",
+        "playBouton": "Télécharger sur Google Play",
+        "playMini": "Gratuit à installer. Le programme complet s'essaie 7 jours.",
+        "noelChapeau": "Pour Noël, le Sergent prépare un cadeau : pour toi, ou pour un proche qui fume encore.",
+        "noelRabais": "Rabais spécial Noël : −15 % sur le Programme 12 mois, jusqu'au 25 décembre.",
+        "noelBouton": "Télécharger sur Google Play",
+        "recuSuiteTexte": "Le Sergent t'attend sur Google Play : télécharge l'appli et signe ton premier ordre.",
+    },
+    "en": {
+        "desc": "Sergeant Noclope, a drill sergeant in your pocket to quit smoking or vaping: 365 voiced orders, video calls when you crack, a craving SOS and zero mercy. On Google Play for Android.",
+        "dispoGros": "Out now", "dispo": "on Google Play, for Android.",
+        "barreCta": "Get the app", "barreCtaCourt": "Get it",
+        "playBouton": "Get it on Google Play",
+        "playMini": "Free to install. The full program comes with a 7-day free trial.",
+        "recuSuiteTexte": "The Sergeant is waiting on Google Play: get the app and sign your first order.",
+    },
+}
+FAQ_SORTIE = {
+    "fr": {
+        "Quand sort l'appli ?": ("Où trouver l'appli ?", "Sur Google Play, pour Android. Elle est gratuite à installer, et le programme complet s'essaie 7 jours."),
+        "Et sur iPhone ?": ("Et sur iPhone ?", "Pour l'instant, l'appli existe uniquement sur Android. Tu es sur iPhone ? Vote pour la version iOS en haut de la page : plus il y a de votes, plus elle arrive vite."),
+    },
+    "en": {
+        "When does the app launch?": ("Where do I get the app?", "On Google Play, for Android. It's free to install, and the full program comes with a 7-day free trial."),
+        "What about iPhone?": ("What about iPhone?", "For now, the app is on Android only. On iPhone? Vote for the iOS version at the top of the page: the more votes, the sooner it comes."),
+    },
+}
+if PLAY_EN_LIGNE:
+    for _l, _maj in SORTIE_TXT.items():
+        TXT[_l].update(_maj)
+        TXT[_l]["faq"] = [FAQ_SORTIE[_l].get(q, (q, r)) for q, r in TXT[_l]["faq"]]
+    TXT["fr"]["noelInfos"] = [(t, "Dans l'appli, sur Google Play.") if t == "Où" else (t, v) for t, v in TXT["fr"]["noelInfos"]]
+
+
+def lien_play(l, ou):
+    """Lien Google Play dans la langue de la page, avec sa provenance (Play Console : Acquisition, campagnes UTM)."""
+    return f"{PLAY_URL}&hl={l}&referrer={quote(f'utm_source=site&utm_medium={ou}', safe='')}"
+
 
 def appliquer_typo(d):
     if isinstance(d, str):
@@ -325,8 +370,17 @@ def barre(d, l, avec_sections=True, liens=None):
         sections = '<div class="liens-sections">' + "".join(f'<a href="{h}">{e(t)}</a>' for h, t in liens) + "</div>"
     return f"""<header class="barre"><div class="cadre">
 <a class="marque" href="{d['chemin']}"><img src="/img/icone-96-v2.webp" alt="" width="38" height="38"><span>{e(d['marque'])}</span></a>
-<nav aria-label="{e(d['navLabel'])}">{sections}<a class="langue" href="{d['autreChemin']}" lang="{d['autre']}" hreflang="{d['autre']}" aria-label="{e(d['autreLangue'])}"><span class="langue-long" aria-hidden="true">{e(d['autreLangue'])}</span><span class="langue-court" aria-hidden="true">{d['langueCourt']}</span></a><a class="bouton bouton-barre" href="{'' if avec_sections else d['chemin']}#signer" aria-label="{e(d['barreCta'])}"><span class="cta-long" aria-hidden="true">{e(d['barreCta'])}</span><span class="cta-court" aria-hidden="true">{e(d['barreCtaCourt'])}</span></a></nav>
+<nav aria-label="{e(d['navLabel'])}">{sections}<a class="langue" href="{d['autreChemin']}" lang="{d['autre']}" hreflang="{d['autre']}" aria-label="{e(d['autreLangue'])}"><span class="langue-long" aria-hidden="true">{e(d['autreLangue'])}</span><span class="langue-court" aria-hidden="true">{d['langueCourt']}</span></a><a class="bouton bouton-barre" href="{e(lien_play(l, 'barre')) if PLAY_EN_LIGNE else ('' if avec_sections else d['chemin']) + '#signer'}" aria-label="{e(d['barreCta'])}"><span class="cta-long" aria-hidden="true">{e(d['barreCta'])}</span><span class="cta-court" aria-hidden="true">{e(d['barreCtaCourt'])}</span></a></nav>
 </div></header>"""
+
+
+def bloc_play(d, l, ou):
+    """Après la sortie : le bouton Google Play à la place de la liste d'attente ; le vote pour l'iPhone reste."""
+    return f"""<div class="play">
+<a class="bouton bouton-play" href="{e(lien_play(l, ou))}">{e(d['playBouton'])}</a>
+<p class="mini">{e(d['playMini'])}</p>
+<div class="vote-ios"><button class="vote-ios-bouton" type="button" data-vote-ios aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.6h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>{e(d['js']['voteIos'])}</span></button></div>
+</div>"""
 
 
 def form_signature(d, source):
@@ -357,6 +411,8 @@ def script_textes(d, avec_motifs=False):
 
 def compte_a_rebours(d, l):
     """Compte à rebours jusqu'au jour J. site.js le fait tourner ; sans JavaScript, seule la date reste."""
+    if PLAY_EN_LIGNE:
+        return f'<div class="jour-j fini"><p class="jour-j-fini"><b>{e(d["dispoGros"])}</b> {e(d["dispo"])}</p></div>'
     cible = datetime(LANCEMENT.year, LANCEMENT.month, LANCEMENT.day, tzinfo=ZoneInfo("Europe/Zurich")).isoformat()
     blocs = '<span class="jour-j-sep" aria-hidden="true">:</span>'.join(
         f'<span class="jour-j-bloc"><b data-u="{u}">00</b><span>{e(nom)}</span></span>' for u, nom in zip("jhms", d["jjUnites"]))
@@ -417,7 +473,8 @@ def page_accueil(l, avec_jeu):
          "applicationCategory": "HealthApplication", "inLanguage": ["fr", "en"], "description": d["desc"],
          "image": f"{BASE}/img/og-{l}-v2.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CHF"},
          "sameAs": ["https://www.youtube.com/@SergentNoClope"],
-         "publisher": {"@type": "Organization", "name": "Swiss Digital Studio", "url": "https://www.swissdigitalstudio.ch"}, "url": BASE + d["chemin"]},
+         "publisher": {"@type": "Organization", "name": "Swiss Digital Studio", "url": "https://www.swissdigitalstudio.ch"}, "url": BASE + d["chemin"],
+         **({"downloadUrl": PLAY_URL, "installUrl": PLAY_URL} if PLAY_EN_LIGNE else {})},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in d["faq"]]},
     ]
@@ -472,7 +529,7 @@ def page_accueil(l, avec_jeu):
 <h3>{e(d['noelEtapesTitre'])}</h3>
 <ol class="noel-etapes">{etapes}</ol>
 <p class="noel-note">{e(d['noelNote'])}</p>
-<a class="bouton" href="#signer">{e(d['noelBouton'])}</a>
+<a class="bouton" href="{e(lien_play(l, 'noel')) if PLAY_EN_LIGNE else '#signer'}">{e(d['noelBouton'])}</a>
 </article>
 </div>
 </section>"""
@@ -502,7 +559,7 @@ def page_accueil(l, avec_jeu):
 <button class="tampon" type="button" data-tampon="accueil_1,accueil_2,accueil_3" data-empreinte="{e(d['js']['empreinteRecu'])}"><span><span class="tampon-icone" aria-hidden="true">&#9654;</span>{e(d['ecouterOrdre'])}</span></button>
 <p>{e(d['ecouterAide'])}</p>
 </div>
-{form_signature(d, 'site')}
+{bloc_play(d, l, 'accueil') if PLAY_EN_LIGNE else form_signature(d, 'site')}
 <div class="empreinte" aria-hidden="true"></div>
 </article>
 </div>
@@ -599,7 +656,7 @@ def page_recu(l):
 </div>
 <div class="recu-suite" id="recu-suite" hidden>
 <p><strong>{e(d['recuSuiteTitre'])}</strong> {e(d['recuSuiteTexte'])}</p>
-{form_signature(d, 'ordre')}
+{bloc_play(d, l, 'ordre') if PLAY_EN_LIGNE else form_signature(d, 'ordre')}
 <div class="recu-liens"><a href="{d['chemin']}#mission-section">{e(d['recuRenvoyer'])}</a><a href="{d['chemin']}">{e(d['recuDecouvrir'])}</a></div>
 </div>
 <div class="empreinte" aria-hidden="true"></div>

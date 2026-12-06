@@ -1,5 +1,5 @@
 /* Écrase-Clopes hors ligne : garde la page du jeu et ce qu'il lui faut. Généré par build.py, ne pas modifier à la main. */
-const CACHE = "ecrase-clopes-758b869398";
+const CACHE = "ecrase-clopes-5bb646a458";
 const PAGE = "/ecrase-clopes";
 const FICHIERS = ["/ecrase-clopes", "/apple-touch-icon-v2.png", "/favicon-v2.png", "/fonts/courier-prime-latin-400-italic.woff2", "/fonts/courier-prime-latin-400-normal.woff2", "/fonts/courier-prime-latin-700-normal.woff2", "/fonts/stardos-stencil-latin-400-normal.woff2", "/fonts/stardos-stencil-latin-700-normal.woff2", "/img/icone-96-v2.webp", "/img/sergent/cadeau.webp", "/jeu.js?v=2", "/noel.js?v=1", "/site.js?v=8", "/style.css?v=6"];
 

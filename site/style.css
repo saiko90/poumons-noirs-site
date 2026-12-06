@@ -540,3 +540,7 @@ p { margin: 0 0 1em; }
 }
 @media (max-width: 480px) { .jeu-atouts { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .guide-tete.jeu-tete h1 { font-size: 10.4vw; } }
+
+/* ---------- Après la sortie : bouton Google Play à la place de la liste d'attente ---------- */
+.play { border-top: 1px dashed var(--encre-douce); padding-top: 1.1rem; }
+.play .bouton-play { display: block; text-align: center; }
