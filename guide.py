@@ -6,9 +6,14 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 G = json.load(open(os.path.join(ICI, "contenus", "guide.json"), encoding="utf-8"))
 REP = {r["id"]: r for r in G["reponses"]}
 MAJ = "2026-12-01"          # date de publication / dernière révision du guide
+MAJ_NA = "2026-12-07"       # page « arrêter de fumer le 1er janvier » (FR + EN) et accueil du guide
+NA_FR = "/guide/arreter-de-fumer-1er-janvier"
+NA_EN = "/en/quit-smoking-new-year"
 VISAGES = {"pointe": (384, 373), "crie": (326, 382), "sourire-en-coin": (303, 375), "salut": (420, 394), "sourire": (288, 374), "degout": (289, 375)}
 
 PAGES = [
+    ("nouvel_an", NA_FR, "Arrêter de fumer le 1er janvier",
+     "Résolution 2027 : le plan du Sergent, des semaines d'avant jusqu'au premier mois, piège du réveillon compris."),
     ("envie", "/guide/envie-de-fumer", "Envie de fumer : tiens 3 minutes",
      "Une envie dure quelques minutes. La méthode pour la laisser crever, et les pièges qui font craquer."),
     ("jeu", "/ecrase-clopes", "Écrase-Clopes, le jeu contre l'envie",
@@ -40,10 +45,10 @@ def pages(b):
             {"@type": "ListItem", "position": i, "name": n, "item": b.BASE + c} for i, (n, c) in enumerate(etapes, 1)]}
         return f'<nav class="fil" aria-label="Fil d\'Ariane">{liens}</nav>', jsonld
 
-    def article_ld(titre, desc, chemin):
+    def article_ld(titre, desc, chemin, maj=MAJ, langue="fr"):
         return {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": desc,
-                "inLanguage": "fr", "datePublished": MAJ, "dateModified": MAJ, "mainEntityOfPage": b.BASE + chemin,
-                "image": f"{b.BASE}/img/og-fr-v2.jpg",
+                "inLanguage": langue, "datePublished": maj, "dateModified": maj, "mainEntityOfPage": b.BASE + chemin,
+                "image": f"{b.BASE}/img/og-{langue}-v2.jpg",
                 "author": {"@type": "Organization", "name": "Opération Poumons Noirs", "url": b.BASE + "/"},
                 "publisher": {"@type": "Organization", "name": "Swiss Digital Studio", "url": "https://www.swissdigitalstudio.ch"}}
 
@@ -86,22 +91,24 @@ def pages(b):
              'Urgence : 144 (Suisse), 15 (France), 112 (Europe).</p>')
 
     def page(chemin, titre_seo, desc, h1, chapeau, corps, jsonld, nom_fil, visage, extra_tete="", apres_corps="", avec_sources=True,
-             entete=None, parent=True, classe="page-guide", apres_pied="", og=None):
+             entete=None, parent=True, classe="page-guide", apres_pied="", og=None, maj=MAJ, alt="", dp=None):
+        """dp : textes de la page si le lien de langue doit mener ailleurs que /en (page traduite)."""
+        dp = dp or d
         f, fil_ld = fil(nom_fil, chemin, parent)
         lds = [fil_ld] + jsonld
         extra = extra_tete + "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in lds)
-        return f"""{b.tete(d, 'fr', titre_seo, desc, chemin, extra=extra, alt="", og=og)}
+        return f"""{b.tete(dp, 'fr', titre_seo, desc, chemin, extra=extra, alt=alt, og=og)}
 <body class="{classe}">
 <a class="visually-hidden" href="#titre">Aller au contenu</a>
 {b.habillage.html()}
-{b.barre(d, 'fr', avec_sections=False, liens=[('/guide', 'Le guide'), ('/calculateur', 'Calculateur')])}
+{b.barre(dp, 'fr', avec_sections=False, liens=[('/guide', 'Le guide'), ('/calculateur', 'Calculateur')])}
 <main>
 {entete(f) if entete else f"""<header class="guide-tete"><div class="cadre">
 <img class="guide-visage" src="/img/sergent/{visage}.webp" alt="" width="{VISAGES[visage][0]}" height="{VISAGES[visage][1]}" loading="lazy">
 {f}
 <h1 id="titre">{t(h1)}</h1>
 <p class="guide-chapeau">{t(chapeau)}</p>
-<p class="guide-maj">Mis à jour le {b.date_courte('fr', b.date.fromisoformat(MAJ))}.{' Infos vérifiées sur les sources citées.' if avec_sources else ''}</p>
+<p class="guide-maj">Mis à jour le {b.date_courte('fr', b.date.fromisoformat(maj))}.{' Infos vérifiées sur les sources citées.' if avec_sources else ''}</p>
 </div></header>"""}
 {apres_corps}
 <article class="papier guide"><div class="cadre guide-corps">
@@ -110,8 +117,8 @@ def pages(b):
 {cta()}
 {suite(chemin)}
 </main>
-{b.pied(d)}
-{b.script_textes(d)}
+{b.pied(dp)}
+{b.script_textes(dp)}
 {apres_pied}</body>
 </html>
 """
@@ -127,7 +134,7 @@ def pages(b):
         "Arrêter de fumer, ça se prépare comme une opération. Voilà ce que le Sergent apprend à ses recrues : tenir face à une envie, encaisser le manque, choisir ses armes et préparer son Jour J. Sans blabla, avec les sources.",
         f'<div class="guide-cartes">{cartes}</div>{avert}',
         [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Le guide du Sergent", "inLanguage": "fr", "url": b.BASE + "/guide"}],
-        "Guide", "pointe", avec_sources=False)
+        "Guide", "pointe", avec_sources=False, maj=MAJ_NA)
 
     # ---------------------------------------------------------------- envie de fumer
     plan = next(c for c in G["classes"] if c["num"] == 4)
@@ -341,9 +348,212 @@ def pages(b):
         "Écrase-Clopes", "", entete=entete_jeu, parent=False, classe="page-guide page-jeu", avec_sources=False,
         extra_tete='<meta property="og:image:alt" content="Écrase-Clopes, le jeu du Sergent">', og="og-jeu-fr",
         apres_pied='<script src="/jeu.js?v=2" defer></script>\n' + sw)
+
+    # ---------------------------------------------------------------- arrêter de fumer le 1er janvier (FR + EN)
+    alt_na = (f'<link rel="alternate" hreflang="fr" href="{b.BASE}{NA_FR}"><link rel="alternate" hreflang="en" href="{b.BASE}{NA_EN}">'
+              f'<link rel="alternate" hreflang="x-default" href="{b.BASE}{NA_FR}">')
+    depart = ("Dai, Milkman et Riis 2014, l'effet « nouveau départ » (Management Science)", "https://doi.org/10.1287/mnsc.2014.1901")
+    combo = next((s["nom"], s["url"]) for s in a["sources"] if "combinaison" in s["nom"])
+    lignes_na = "".join(
+        f"""<div class="ligne-aide"><dt>{t(noms_pays[p])} : {t(l['nom'])}</dt>
+<dd>{f'<a class="tel" href="tel:{e(l["tel_uri"])}">{e(l["tel"])}</a> ' if l.get('tel') else ''}{t(l['horaires'])} <a href="{e(l['web'])}" rel="noopener" target="_blank">{e(l['web'].split('//')[1].split('/')[0])}</a></dd></div>"""
+        for p, l in G["renfort"]["lignes"].items())
+
+    def src(liste):
+        return sources([{"titre": n, "url": u} for n, u in liste])
+
+    corps = f"""<h2>Pourquoi le 1er janvier marche</h2>
+<p>{t("Une nouvelle année, ça donne un vrai coup de motivation. Des chercheurs de l'université de Pennsylvanie l'ont mesuré : après un repère dans le calendrier (une nouvelle semaine, un nouveau mois, une nouvelle année, un anniversaire), les gens se lancent plus souvent dans leurs objectifs. Ils appellent ça l'effet « nouveau départ ».")}</p>
+<p>{t("Mais la motivation, ça s'use vite. Le plan, non. Ce qui compte, c'est une date fixée à l'avance et une préparation sérieuse. Si ton réveillon s'annonce comme un champ de mines, prends le 2 janvier : même plan, un jour plus tard.")}</p>
+<p class="ordre-sergent"><b>Ordre du Sergent</b> {t("Choisis ta date aujourd'hui et écris-la. Le 1er ou le 2 janvier, pas « début janvier ».")}</p>
+{src([depart])}
+<h2>D'ici au 31 décembre : prépare l'opération</h2>
+<p>{t("D'ici au réveillon, t'as le temps de préparer le terrain. Six missions, dans l'ordre :")}</p>
+<ol class="etapes">
+<li><strong>{t("Repère tes déclencheurs.")}</strong> {t("Pendant trois jours, note chaque clope : l'heure, l'endroit, avec qui, ce que tu faisais. Ce sont tes ennemis, et tu vas les recroiser en janvier.")}</li>
+<li><strong>{t("Écris tes raisons.")}</strong> {t("Trois, avec tes mots, sur un papier que tu gardes sur toi. Le jour où l'envie gueulera, c'est elles que tu reliras.")}</li>
+<li><strong>{t("Choisis tes armes, et achète-les avant.")}</strong> {t("Le patch pour la base, plus une gomme, une pastille ou un spray quand l'envie attaque : ensemble, ils font mieux qu'une seule forme. Le 1er janvier est férié : passe à la pharmacie avant, et fais valider par ton pharmacien.")}</li>
+<li><strong>{t("Prépare tes parades.")}</strong> {t("Pour chaque déclencheur, une riposte prête : le café du matin pris ailleurs, une marche après le repas, un grand verre d'eau, le SOS de l'appli.")}</li>
+<li><strong>{t("Recrute tes alliés.")}</strong> {t("Les fêtes, c'est la famille et les amis au complet : annonce ta date. Demande à ceux qui fument de ne jamais t'en proposer.")}</li>
+<li><strong>{t("Nettoie le terrain.")}</strong> {t("La veille, plus un paquet, plus un briquet, plus un cendrier. Ni chez toi, ni dans la voiture, ni au fond d'une poche.")}</li>
+</ol>
+{src([combo])}
+<p>{t("Le détail de chaque étape :")} <a href="/guide/preparer-son-arret">{t("préparer son Jour J en 7 étapes")}</a>{t(", et")} <a href="/guide/aides-pour-arreter-de-fumer">{t("les aides pour arrêter de fumer")}</a>.</p>
+<h2>Le réveillon : le piège</h2>
+<p>{t("La nuit du 31, c'est le pire terrain possible : de l'alcool, des gens qui fument ou vapotent sur le balcon, et minuit qui te souffle « allez, une dernière ».")}</p>
+<p class="ordre-sergent"><b>Ordre du Sergent</b> {t("Pas de dernière clope à minuit. Ta dernière, tu la fumes avant de partir. Et au réveillon, tu y vas sans paquet ni briquet : sans munitions, pas de tir.")}</p>
+{reponse("soiree")}{reponse("alcool")}
+<h2>Le 1er janvier : Jour J</h2>
+<p>{t("Le matin, la première clope est souvent la plus automatique. Change le décor : le café ailleurs que d'habitude, une douche direct, et tu sors marcher. Si tu as choisi le patch, colle-le en te levant, comme l'indique la notice.")}</p>
+<p>{t("Quand l'envie monte, rappelle-toi qu'elle dure quelques minutes, en général 3 à 5. Respire, bois un verre d'eau, bouge, et regarde-la passer. Dans l'appli, le bouton SOS lance ces trois minutes avec la voix du Sergent, ou une partie d'")}<a href="/ecrase-clopes">Écrase-Clopes</a>.</p>
+{sources(REP['duree_envie']['sources'])}
+<p><a href="/guide/envie-de-fumer">{t("Tenir face à une envie de fumer, la méthode complète.")}</a></p>
+<h2>Les 3 premiers jours</h2>
+<p>{t("Le manque arrive dans les 24 heures et tape le plus fort vers le troisième jour : nerfs à vif, sommeil en vrac, faim, tête dans le brouillard. C'est ton cerveau qui réclame sa dose, pas ta personnalité. Ensuite, ça baisse sur 2 à 4 semaines.")}</p>
+<p class="ordre-sergent"><b>Ordre du Sergent</b> {t("Préviens tes proches que t'es en guerre cette semaine. Et quand ça monte, sors marcher 5 minutes.")}</p>
+{sources(REP['irritable']['sources'])}
+<p><a href="/guide/sevrage-tabagique">{t("Le sevrage tabagique : symptômes, durée et comment tenir.")}</a></p>
+<h2>Le premier mois</h2>
+<p>{t("Les 28 premiers jours sont les plus durs : c'est là que se joue ta résolution. Ensuite, les envies reviennent de moins en moins souvent, et de moins en moins fort.")}</p>
+{reponse("juste_une")}{reponse("une_taffe")}
+<h2>Tes renforts</h2>
+<p>{t("Un conseiller stop-tabac au téléphone, c'est gratuit, et c'est une arme de plus. Ces lignes sont tenues par des pros du sevrage :")}</p>
+<dl class="lignes-aide">{lignes_na}</dl>
+<h2>Le Sergent dans ta poche</h2>
+<p>{t("Opération Poumons Noirs, c'est l'appli où un sergent instructeur te sort de la clope : les 7 Classes pour préparer ton Jour J, un ordre vocal par jour pendant un an, des appels vidéo aux heures critiques, et le SOS de trois minutes quand l'envie monte.")}</p>
+{avert}"""
+    titre = "Arrêter de fumer le 1er janvier 2027 : le plan du Sergent"
+    desc = ("Résolution 2027 : arrêter de fumer. Le plan avant le 1er janvier, le piège du réveillon, "
+            "les 3 premiers jours et le premier mois. Avec les sources.")
+    sortie[NA_FR.lstrip("/") + ".html"] = page(NA_FR, titre, desc, "Arrêter de fumer le 1er janvier 2027",
+        "Arrêter de fumer au Nouvel An, c'est la résolution classique. Elle se gagne avec un plan, pas avec la volonté d'un soir de fête. "
+        "Voilà le plan du Sergent : les semaines d'avant, la nuit du 31, le Jour J, les trois premiers jours et le premier mois.",
+        corps, [article_ld(titre, desc, NA_FR, MAJ_NA), faq_ld(["soiree", "alcool", "juste_une", "une_taffe"])],
+        "Arrêter le 1er janvier", "salut", maj=MAJ_NA, alt=alt_na, dp=dict(d, autreChemin=NA_EN))
+
+    # ---- version anglaise : même plan, sources en anglais
+    den = dict(b.TXT["en"], autreChemin=NA_FR)
+
+    def src_en(liste):
+        liens = ", ".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{e(n)}</a>' for n, u in liste)
+        return f'<p class="sources">Sources: {liens}.</p>'
+
+    def qr_en(q, r, ordre, liste):
+        return (f'<section class="qr"><h3>{e(q)}</h3><p>{e(r)}</p>'
+                f'<p class="ordre-sergent"><b>Sergeant\'s order</b> {e(ordre)}</p>{src_en(liste)}</section>')
+
+    NHS_ENVIES = ("NHS: triggers and cravings", "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/")
+    NHS_MANQUE = ("NHS: nicotine withdrawal", "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/managing-nicotine-withdrawal-symptoms")
+    NCI_MANQUE = ("NCI (cancer.gov): nicotine withdrawal", "https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/withdrawal-fact-sheet")
+    qa_en = [
+        ("A party is coming up. How do I hold out?",
+         "A party is three traps: alcohol, other people smoking or vaping, and habit. Have your line ready: “No thanks, I've quit.” "
+         "Stay near the people who don't touch it, keep an alcohol-free drink in your hand, and avoid the balcony. Nothing says you have to stay until the end.",
+         "Before you go: your line, your alcohol-free drink, your leaving time.", [NHS_ENVIES, NCI_MANQUE]),
+        ("Can I have a drink?",
+         "You can. But alcohol weakens your control and makes cravings harder to push back. For many people, it's the nastiest trap of the first weeks. "
+         "The NHS even advises alcohol-free drinks for the first 28 days.",
+         "This month: no alcohol, or very little, away from people who smoke or vape, with an exit plan.", [NHS_ENVIES, NCI_MANQUE]),
+        ("Does just one really count?",
+         "YES. The pros' rule is “not a single puff”, and it gets better results. In one study, the vast majority of people who smoked, even a little, "
+         "in their second week were still smoking six months later. “Just one” is addiction's favourite lie.",
+         "Someone offers you one: “No. I've quit.” And you move.",
+         [("NCSCT: the not-a-puff rule", "https://www.ncsct.co.uk/publications/not_a_puff_rule"), ("Kenford et al. 1994 (JAMA)", "https://pubmed.ncbi.nlm.nih.gov/8301790/")]),
+        ("I gave in and took a puff. Is it all over?",
+         "No. One or two is a slip. A relapse is going back to how it was. Your streak may go back to zero. You don't: you keep what you've learned and the days you've won. "
+         "Many people need several attempts before they win. The real danger is “I've blown it anyway”. That trap, you refuse.",
+         "Throw out whatever's lying around, write down what made you fall, and get back in the fight now.",
+         [("smokefree.gov: slips and relapses", "https://smokefree.gov/challenges-when-quitting/stick-with-it/slips-relapses")]),
+    ]
+    helplines = [
+        ("England", "NHS Smokefree National Helpline", "0300 123 1044", "+443001231044", "Free.",
+         "https://www.nhs.uk/live-well/quit-smoking/nhs-stop-smoking-services-help-you-quit/"),
+        ("United States", "1-800-QUIT-NOW", "1-800-784-8669", "+18007848669",
+         "Toll-free, run by the National Cancer Institute: it connects you to your state's quitline. Hours vary by state.",
+         "https://smokefree.gov/tools-tips/speak-expert"),
+        ("Canada", "Health Canada quitline", G["renfort"]["lignes"]["CA"]["tel"], G["renfort"]["lignes"]["CA"]["tel_uri"],
+         "It connects you to your province's or territory's service. Hours vary by province.",
+         G["renfort"]["lignes"]["CA"]["web"]),
+    ]
+    lignes_en = "".join(
+        f"""<div class="ligne-aide"><dt>{e(pays)}: {e(nom)}</dt>
+<dd><a class="tel" href="tel:{e(uri)}">{e(tel)}</a> {e(note)} <a href="{e(web)}" rel="noopener" target="_blank">{e(web.split('//')[1].split('/')[0])}</a></dd></div>"""
+        for pays, nom, tel, uri, note, web in helplines)
+    combo_en = ("Cochrane: doses, durations and forms of NRT (combination)", combo[1])
+    corps_en = f"""<h2>Why January 1 works</h2>
+<p>A new year gives you a real motivation boost. Researchers at the Wharton School measured it: after a landmark in the calendar (a new week, a new month, a new year, a birthday), people take on their goals more often. They call it the fresh start effect.</p>
+<p>But motivation wears off fast. A plan doesn't. What counts is a date set in advance and serious preparation. If your New Year's Eve looks like a minefield, pick January 2: same plan, one day later.</p>
+<p class="ordre-sergent"><b>Sergeant's order</b> Pick your date today and write it down. January 1 or January 2, not “early January”.</p>
+{src_en([("Dai, Milkman & Riis 2014, The Fresh Start Effect (Management Science)", depart[1])])}
+<h2>Between now and December 31: prepare the operation</h2>
+<p>Between now and New Year's Eve, you have time to prepare the ground. Six missions, in order:</p>
+<ol class="etapes">
+<li><strong>Spot your triggers.</strong> For three days, write down every cigarette: the time, the place, who you were with, what you were doing. Those are your enemies, and you'll meet them again in January.</li>
+<li><strong>Write down your reasons.</strong> Three of them, in your own words, on a piece of paper you keep on you. The day the craving screams, that's what you'll read.</li>
+<li><strong>Choose your weapons, and buy them early.</strong> A patch for the base, plus gum, a lozenge or a spray when the craving attacks: together, they work better than one form alone. January 1 is a public holiday, so go to the pharmacy before, and check with your pharmacist.</li>
+<li><strong>Prepare your counter-attacks.</strong> For each trigger, a response ready to go: morning coffee somewhere else, a walk after meals, a big glass of water, the SOS in the app.</li>
+<li><strong>Recruit your allies.</strong> The holidays bring the whole family and all your friends together: announce your date. Ask the smokers never to offer you one.</li>
+<li><strong>Clear the ground.</strong> The day before: not one pack, not one lighter, not one ashtray left. Not at home, not in the car, not at the bottom of a pocket.</li>
+</ol>
+{src_en([combo_en])}
+<h2>New Year's Eve: the trap</h2>
+<p>The night of the 31st is the worst ground there is: alcohol, people smoking or vaping on the balcony, and midnight whispering “come on, one last one”.</p>
+<p class="ordre-sergent"><b>Sergeant's order</b> No last cigarette at midnight. You smoke your last one before you leave. And you go to the party with no pack and no lighter: no ammo, no shot.</p>
+{qr_en(*qa_en[0])}{qr_en(*qa_en[1])}
+<h2>January 1: Quit Day</h2>
+<p>In the morning, the first cigarette is often the most automatic one. Change the scenery: coffee somewhere other than usual, straight into the shower, and out for a walk. If you chose the patch, put it on when you get up, as the leaflet says.</p>
+<p>When a craving rises, remember it lasts a few minutes, usually 3 to 5. Breathe, drink a glass of water, move, and watch it pass. In the app, the SOS button runs those three minutes with the Sergeant's voice, or a round of <a href="/en#jeu">Cig Crush</a>.</p>
+{src_en([NHS_ENVIES, NCI_MANQUE])}
+<h2>The first 3 days</h2>
+<p>Withdrawal kicks in within 24 hours and hits hardest around day three: short temper, broken sleep, hunger, a foggy head. That's your brain demanding its dose, not your personality. After that, it eases off over 2 to 4 weeks.</p>
+<p class="ordre-sergent"><b>Sergeant's order</b> Warn the people around you that you're at war this week. And when it builds up, go for a 5-minute walk.</p>
+{src_en([NHS_MANQUE, NCI_MANQUE])}
+<h2>The first month</h2>
+<p>The first 28 days are the hardest: that's where your resolution is won or lost. After that, cravings come back less and less often, and less and less hard.</p>
+{qr_en(*qa_en[2])}{qr_en(*qa_en[3])}
+<h2>Your reinforcements</h2>
+<p>A quit-smoking adviser on the phone is free, and it's one more weapon. These lines are run by people who do this for a living:</p>
+<dl class="lignes-aide">{lignes_en}</dl>
+<h2>The Sergeant in your pocket</h2>
+<p>Operation Black Lungs is the app where a drill sergeant gets you off cigarettes: boot camp to prepare your Quit Day, one voiced order a day for a year, video calls at the critical hours, and a three-minute SOS when a craving rises.</p>
+<p class="guide-avert">General information, not medical advice. To choose, dose or combine a quit aid: your pharmacist or doctor. Emergency: 112 (Europe), 999 (UK), 911 (US and Canada).</p>"""
+    titre_en = "Quit Smoking on January 1, 2027: The Drill Sergeant's Plan"
+    desc_en = ("New Year's resolution 2027: quit smoking. The plan before January 1, the New Year's Eve trap, "
+               "the first 3 days and the first month. With sources.")
+    h1_en = "Quit smoking on January 1, 2027"
+    chapeau_en = ("Quitting on New Year's Day is the classic resolution. You win it with a plan, not with party-night willpower. "
+                  "Here's the Sergeant's plan: the weeks before, the night of the 31st, Quit Day, the first three days and the first month.")
+    etapes = [("Home", "/en"), ("Quit on January 1", NA_EN)]
+    fil_en = ' <span aria-hidden="true">/</span> '.join(
+        f'<span aria-current="page">{e(n)}</span>' if c == NA_EN else f'<a href="{c}">{e(n)}</a>' for n, c in etapes)
+    lds_en = [
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": b.BASE + c} for i, (n, c) in enumerate(etapes, 1)]},
+        article_ld(titre_en, desc_en, NA_EN, MAJ_NA, "en"),
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r + " " + o}} for q, r, o, _ in qa_en]},
+    ]
+    extra_en = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in lds_en)
+    img_cta = ('<img src="/img/sergent/cadeau.webp" alt="" width="600" height="807" loading="lazy">' if b.habillage.ACTIF
+               else '<img src="/img/sergent/salut.webp" alt="" width="420" height="394" loading="lazy">')
+    sortie[NA_EN.lstrip("/") + ".html"] = f"""{b.tete(den, 'en', titre_en, desc_en, NA_EN, extra=extra_en, alt=alt_na)}
+<body class="page-guide">
+<a class="visually-hidden" href="#titre">Skip to content</a>
+{b.habillage.html()}
+{b.barre(den, 'en', avec_sections=False)}
+<main>
+<header class="guide-tete"><div class="cadre">
+<img class="guide-visage" src="/img/sergent/salut.webp" alt="" width="{VISAGES['salut'][0]}" height="{VISAGES['salut'][1]}" loading="lazy">
+<nav class="fil" aria-label="Breadcrumb">{fil_en}</nav>
+<h1 id="titre">{e(h1_en)}</h1>
+<p class="guide-chapeau">{e(chapeau_en)}</p>
+<p class="guide-maj">Updated {b.date_courte('en', b.date.fromisoformat(MAJ_NA))}. Facts checked against the sources cited.</p>
+</div></header>
+<article class="papier guide"><div class="cadre guide-corps">
+{corps_en}
+</div></article>
+<section class="guide-cta sombre" aria-labelledby="cta-titre"><div class="cadre guide-cta-grille">
+{img_cta}
+<div><h2 id="cta-titre">The Sergeant is on Google Play</h2><p>On Android. The SOS, boot camp and the Arsenal are free, forever. The full program comes with a 7-day free trial.</p><a class="bouton" href="{e(b.lien_play('en', 'guide'))}">{e(den['playBouton'])}</a></div>
+</div></section>
+</main>
+{b.pied(den)}
+{b.script_textes(den)}
+</body>
+</html>
+"""
     return sortie
 
 
 def urls():
-    """Adresses du guide pour le plan du site."""
-    return ["/guide"] + [c for _, c, _, _ in PAGES]
+    """Adresses du guide pour le plan du site (la page du 1er janvier a son entrée à part, avec sa version anglaise)."""
+    return ["/guide"] + [c for _, c, _, _ in PAGES if c != NA_FR]
+
+
+def sitemap(base):
+    """Entrées du guide dans sitemap.xml."""
+    lignes = [f"<url><loc>{base}{u}</loc><lastmod>{MAJ_NA if u == '/guide' else MAJ}</lastmod></url>" for u in urls()]
+    alt = (f'<xhtml:link rel="alternate" hreflang="fr" href="{base}{NA_FR}"/>'
+           f'<xhtml:link rel="alternate" hreflang="en" href="{base}{NA_EN}"/>')
+    lignes += [f"<url><loc>{base}{u}</loc><lastmod>{MAJ_NA}</lastmod>{alt}</url>" for u in (NA_FR, NA_EN)]
+    return "\n".join(lignes) + "\n"

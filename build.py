@@ -401,7 +401,7 @@ def form_signature(d, source):
 def pied(d):
     return f"""<footer class="pied"><div class="cadre">
 <p>{e(d['pied'])}</p>
-<nav aria-label="{e(d['confidentialite'])}">{'<a href="/guide">Le guide du Sergent</a><a href="/ecrase-clopes">Écrase-Clopes</a><a href="/calculateur">Calculateur</a>' if d['locale'] == 'fr_FR' else ''}<a href="/privacy{'#en' if d['locale'] == 'en_US' else ''}">{e(d['confidentialite'])}</a><a href="/suppression{'#en' if d['locale'] == 'en_US' else ''}">{e(d['suppression'])}</a><a href="mailto:contact@swissdigitalstudio.ch">contact@swissdigitalstudio.ch</a><a href="{d['autreChemin']}" lang="{d['autre']}">{e(d['autreLangue'])}</a></nav>
+<nav aria-label="{e(d['confidentialite'])}">{'<a href="/guide">Le guide du Sergent</a><a href="/guide/arreter-de-fumer-1er-janvier">Arrêter le 1er janvier</a><a href="/ecrase-clopes">Écrase-Clopes</a><a href="/calculateur">Calculateur</a>' if d['locale'] == 'fr_FR' else '<a href="/en/quit-smoking-new-year">Quit on January 1</a>'}<a href="/privacy{'#en' if d['locale'] == 'en_US' else ''}">{e(d['confidentialite'])}</a><a href="/suppression{'#en' if d['locale'] == 'en_US' else ''}">{e(d['suppression'])}</a><a href="mailto:contact@swissdigitalstudio.ch">contact@swissdigitalstudio.ch</a><a href="{d['autreChemin']}" lang="{d['autre']}">{e(d['autreLangue'])}</a></nav>
 </div></footer>"""
 
 
@@ -736,7 +736,7 @@ def main():
 <url><loc>{BASE}/</loc><lastmod>{MAJ}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="{BASE}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/en"/></url>
 <url><loc>{BASE}/en</loc><lastmod>{MAJ}</lastmod><xhtml:link rel="alternate" hreflang="fr" href="{BASE}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE}/en"/></url>
 <url><loc>{BASE}/privacy</loc><lastmod>{MAJ}</lastmod></url>
-{"".join(f"<url><loc>{BASE}{u}</loc><lastmod>{__import__('guide').MAJ}</lastmod></url>" + chr(10) for u in __import__('guide').urls())}</urlset>
+{__import__('guide').sitemap(BASE)}</urlset>
 """,
     }
     import guide
