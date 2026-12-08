@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opération Poumons Noirs : le Sergent t'attend</title>
+<meta name="description" content="Le Sergent Noclope t'appelle à l'heure où tu craques. Appli Android pour arrêter de fumer, 7 jours d'essai gratuit.">
+<meta property="og:title" content="Le Sergent Noclope t'attend">
+<meta property="og:description" content="Il t'appelle à l'heure où tu craques. Appli Android pour arrêter de fumer.">
+<meta property="og:image" content="https://www.poumonsnoirs.com/img/og-fr-v2.jpg">
+<link rel="icon" href="/favicon-v2.png">
+<style>
+  @font-face { font-family: "Stardos Stencil"; src: url("/fonts/stardos-stencil-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  body { margin: 0; min-height: 100vh; background: #0b0c0b radial-gradient(ellipse at 50% 0%, #3a0d0d 0%, #0b0c0b 62%); color: #e6e1d3;
+         font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 44px 22px 60px; text-align: center; }
+  .marque { color: #9aa36a; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; margin: 0 0 28px; }
+  img.sergent { width: 210px; height: auto; display: block; margin: 0 auto -6px; }
+  h1 { font-family: "Stardos Stencil", Georgia, serif; font-weight: 700; font-size: 40px; line-height: 1.05; margin: 0 0 14px; letter-spacing: 1px; }
+  p { margin: 0 0 14px; }
+  a.bouton, button.bouton { display: block; width: 100%; box-sizing: border-box; margin: 24px 0 12px; padding: 18px 16px; background: #a3121a; color: #fff;
+             text-decoration: none; font: inherit; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border: 1.5px solid #e5484d; cursor: pointer; }
+  button.bouton[disabled] { background: rgba(111, 122, 62, .18); border-color: #6f7a3e; color: #c9c3b3; cursor: default; letter-spacing: 1px; text-transform: none; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #e6e1d3; outline-offset: 3px; }
+  .aide { color: #8a9196; font-size: 14px; }
+  .aide a, .suite a { color: #9aa36a; }
+  .suite { margin-top: 26px; font-size: 15px; }
+  footer { margin-top: 40px; font-size: 13px; color: #6d7377; }
+  footer a { color: #9aa36a; }
+</style>
+</head>
+<body>
+<main>
+  <p class="marque">Opération Poumons Noirs</p>
+  <img class="sergent" src="/img/sergent/salut.webp" alt="" width="210" height="197">
+
+  <!-- Android et ordinateur : direction Google Play -->
+  <section id="play">
+    <h1 id="titre">Le Sergent t'attend.</h1>
+    <p id="intro">Il t'appelle à l'heure où tu craques. 7 jours d'essai gratuit.</p>
+    <a class="bouton" id="installer" href="https://play.google.com/store/apps/details?id=ch.swissdigitalstudio.poumonsnoirs">Installer sur Google Play</a>
+    <p class="aide" id="aide">Si Google Play ne s'ouvre pas tout seul, touche le bouton.</p>
+    <p class="aide" id="direct" hidden><a id="lien-market" href="market://details?id=ch.swissdigitalstudio.poumonsnoirs">Ouvrir directement l'appli Play Store</a></p>
+  </section>
+
+  <!-- iPhone : l'appli n'existe pas encore, on compte la demande -->
+  <section id="iphone" hidden>
+    <h1 id="titre-ios">Pas encore sur iPhone.</h1>
+    <p id="intro-ios">Poumons Noirs n'existe pour l'instant que sur Android. Vote pour la version iPhone : plus il y a de votes, plus elle arrive vite.</p>
+    <button class="bouton" type="button" id="vote">Je veux la version iPhone</button>
+    <p class="suite"><a id="guide" href="/guide/arreter-de-fumer-1er-janvier">En attendant : le plan du Sergent pour arrêter le 1er janvier</a></p>
+  </section>
+
+  <footer><a href="/" id="site">Découvrir l'appli</a> · Android</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var PAQUET = "ch.swissdigitalstudio.poumonsnoirs";
+  var API = "https://srcvnqfgtazupuzwznrr.supabase.co/rest/v1/rpc/";
+  var CLE = "sb_publishable_YUwom0kvnMbpn8Rpug1FaA_1H35zkY_";
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Paramètres du lien : /go?utm_source=tiktok&utm_medium=promo
+  var q = new URLSearchParams(location.search);
+  var propre = function (v) { return (v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20); };
+  var SOURCE = propre(q.get("utm_source") || q.get("src")) || "go";
+  var MEDIUM = propre(q.get("utm_medium"));
+  var CAMPAGNE = propre(q.get("utm_campaign"));
+
+  // Langue et appareil (mêmes règles que le reste du site)
+  var FR = !/^en\b/i.test(q.get("l") || "") && /^fr\b/i.test(q.get("l") || navigator.language || "fr");
+  var L = FR ? "fr" : "en";
+  var UA = navigator.userAgent;
+  var SYSTEME = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/i.test(UA) && navigator.maxTouchPoints > 1) ? "ios"
+    : /Android/i.test(UA) ? "android" : /Windows/i.test(UA) ? "windows" : /Macintosh|Mac OS X/i.test(UA) ? "mac"
+    : /Linux|CrOS/i.test(UA) ? "linux" : "autre";
+  var APPAREIL = /Mobi|Android|iPhone|iPad/i.test(UA) || SYSTEME === "ios" ? "mobile" : "ordi";
+  var DANS_APPLI = /BytedanceWebview|musical_ly|trill_|TikTok|Instagram|FBAN|FBAV|FB_IAB/i.test(UA);
+  var referent = ""; try { referent = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch (e) {}
+
+  var admin = false; try { admin = localStorage.getItem("pn_ne_pas_compter") === "1"; } catch (e) {}
+  var compter = !admin && !navigator.webdriver && !/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(UA);
+  var envoyer = function (fn, corps) {
+    if (!compter) return Promise.resolve();
+    return fetch(API + fn, { method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json", apikey: CLE }, body: JSON.stringify(corps) }).catch(function () {});
+  };
+
+  // Lien Google Play : l'appli lit utm_source et utm_medium à l'installation (statistique « provenance »)
+  var ref = "utm_source=" + SOURCE + (MEDIUM ? "&utm_medium=" + MEDIUM : "") + (CAMPAGNE ? "&utm_campaign=" + CAMPAGNE : "");
+  var PLAY = "https://play.google.com/store/apps/details?id=" + PAQUET + "&hl=" + L + "&referrer=" + encodeURIComponent(ref);
+  $("installer").href = PLAY;
+  $("lien-market").href = "market://details?id=" + PAQUET + "&referrer=" + encodeURIComponent(ref);
+
+  if (!FR) {
+    document.documentElement.lang = "en";
+    document.title = "Black Lungs: the Sergeant is waiting";
+    $("titre").textContent = "The Sergeant is waiting.";
+    $("intro").textContent = "He calls you at the hour you crack. 7-day free trial.";
+    $("installer").textContent = "Get it on Google Play";
+    $("aide").textContent = "If Google Play doesn't open by itself, tap the button.";
+    $("lien-market").textContent = "Open the Play Store app directly";
+    $("titre-ios").textContent = "Not on iPhone yet.";
+    $("intro-ios").textContent = "Black Lungs is only on Android for now. Vote for the iPhone version: the more votes, the sooner it comes.";
+    $("vote").textContent = "I want the iPhone version";
+    $("guide").textContent = "Meanwhile: the Sergeant's plan to quit on January 1";
+    $("guide").href = "/en/quit-smoking-new-year";
+    $("site").textContent = "About the app";
+    $("site").href = "/en";
+  }
+
+  // Une visite par clic sur la pub : page /go/<medium> pour distinguer les campagnes dans le QG
+  var visite = envoyer("pn_visite", { p_page: ("/go" + (MEDIUM ? "/" + MEDIUM : "")).slice(0, 80), p_langue: L, p_source: SOURCE,
+    p_referent: referent || null, p_appareil: APPAREIL, p_os: SYSTEME });
+
+  if (SYSTEME === "ios") {
+    $("play").hidden = true;
+    $("iphone").hidden = false;
+    var deja = false; try { deja = localStorage.getItem("pn_vote_ios") === "1"; } catch (e) {}
+    var compte = function () {
+      $("vote").disabled = true;
+      $("vote").textContent = FR ? "Vote iPhone compté. Plus il y a de votes, plus la version iPhone arrive vite."
+        : "iPhone vote counted. The more votes, the sooner the iPhone version comes.";
+    };
+    if (deja) compte();
+    $("vote").addEventListener("click", function () {
+      if (deja) return;
+      deja = true;
+      try { localStorage.setItem("pn_vote_ios", "1"); } catch (e) {}
+      compte();
+      envoyer("pn_vote_ios", { p_langue: L, p_source: SOURCE, p_os: SYSTEME, p_appareil: APPAREIL });
+    });
+    return;
+  }
+
+  if (SYSTEME === "android") {
+    if (DANS_APPLI) $("direct").hidden = false;
+    // On laisse partir le comptage (0,7 s au plus), puis direction Google Play.
+    var parti = false;
+    var partir = function () { if (parti) return; parti = true; location.replace(PLAY); };
+    Promise.race([visite, new Promise(function (ok) { setTimeout(ok, 700); })]).then(partir);
+  } else {
+    $("aide").textContent = FR ? "Poumons Noirs est une appli Android : ouvre ce lien sur ton téléphone, ou installe-la depuis Google Play."
+      : "Black Lungs is an Android app: open this link on your phone, or install it from Google Play.";
+  }
+})();
+</script>
+</body>
+</html>
