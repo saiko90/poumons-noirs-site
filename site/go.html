@@ -40,7 +40,7 @@
     <h1 id="titre">Le Sergent t'attend.</h1>
     <p id="intro">Il t'appelle à l'heure où tu craques. 7 jours d'essai gratuit.</p>
     <a class="bouton" id="installer" href="https://play.google.com/store/apps/details?id=ch.swissdigitalstudio.poumonsnoirs">Installer sur Google Play</a>
-    <p class="aide" id="aide">Si Google Play ne s'ouvre pas tout seul, touche le bouton.</p>
+    <p class="aide" id="aide">Touche le bouton : Google Play s'ouvre, l'installation est gratuite.</p>
     <p class="aide" id="direct" hidden><a id="lien-market" href="market://details?id=ch.swissdigitalstudio.poumonsnoirs">Ouvrir directement l'appli Play Store</a></p>
   </section>
 
@@ -100,7 +100,7 @@
     $("titre").textContent = "The Sergeant is waiting.";
     $("intro").textContent = "He calls you at the hour you crack. 7-day free trial.";
     $("installer").textContent = "Get it on Google Play";
-    $("aide").textContent = "If Google Play doesn't open by itself, tap the button.";
+    $("aide").textContent = "Tap the button: Google Play opens, installing is free.";
     $("lien-market").textContent = "Open the Play Store app directly";
     $("titre-ios").textContent = "Not on iPhone yet.";
     $("intro-ios").textContent = "Black Lungs is only on Android for now. Vote for the iPhone version: the more votes, the sooner it comes.";
@@ -135,12 +135,10 @@
     return;
   }
 
+  // Android : pas de redirection automatique. La pub TikTok optimise les « visites engagées »
+  // (10 s sur la page ou un clic) : le toucher du bouton Installer compte comme engagement.
   if (SYSTEME === "android") {
     if (DANS_APPLI) $("direct").hidden = false;
-    // On laisse partir le comptage (0,7 s au plus), puis direction Google Play.
-    var parti = false;
-    var partir = function () { if (parti) return; parti = true; location.replace(PLAY); };
-    Promise.race([visite, new Promise(function (ok) { setTimeout(ok, 700); })]).then(partir);
   } else {
     $("aide").textContent = FR ? "Poumons Noirs est une appli Android : ouvre ce lien sur ton téléphone, ou installe-la depuis Google Play."
       : "Black Lungs is an Android app: open this link on your phone, or install it from Google Play.";
