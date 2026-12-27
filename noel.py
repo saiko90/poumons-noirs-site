@@ -2,7 +2,9 @@
 En janvier : ACTIF = False, puis python3 build.py. Tout disparaît, rien d'autre à toucher."""
 from urllib.parse import quote
 
-ACTIF = True
+ACTIF = False     # Noël 2026 terminé : voir nouvelan.py
+
+CLASSE = "noel"
 
 FESTON = 180          # largeur d'un feston de la guirlande, en px
 HAUT = 48             # hauteur de la bande guirlande

@@ -79,7 +79,7 @@ def pages(b):
                                           f"Sur Android, le {b.date_longue('fr')}. Signe ton ordre : tu reçois un e-mail le jour de la sortie.",
                                           d["signer"], "/#signer")
         return f"""<section class="guide-cta sombre" aria-labelledby="cta-titre"><div class="cadre guide-cta-grille">
-{'<img src="/img/sergent/cadeau.webp" alt="" width="600" height="807" loading="lazy">' if b.habillage.ACTIF else '<img src="/img/sergent/salut.webp" alt="" width="420" height="394" loading="lazy">'}
+{'<img src="/img/sergent/cadeau.webp" alt="" width="600" height="807" loading="lazy">' if b.habillage.CLASSE == 'noel' else '<img src="/img/sergent/salut.webp" alt="" width="420" height="394" loading="lazy">'}
 <div><h2 id="cta-titre">{t(titre)}</h2><p>{t(texte)}</p><a class="bouton" href="{e(lien)}">{t(bouton)}</a></div>
 </div></section>"""
 
@@ -514,7 +514,7 @@ def pages(b):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r + " " + o}} for q, r, o, _ in qa_en]},
     ]
     extra_en = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in lds_en)
-    img_cta = ('<img src="/img/sergent/cadeau.webp" alt="" width="600" height="807" loading="lazy">' if b.habillage.ACTIF
+    img_cta = ('<img src="/img/sergent/cadeau.webp" alt="" width="600" height="807" loading="lazy">' if b.habillage.CLASSE == 'noel'
                else '<img src="/img/sergent/salut.webp" alt="" width="420" height="394" loading="lazy">')
     sortie[NA_EN.lstrip("/") + ".html"] = f"""{b.tete(den, 'en', titre_en, desc_en, NA_EN, extra=extra_en, alt=alt_na)}
 <body class="page-guide">

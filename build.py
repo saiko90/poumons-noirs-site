@@ -5,7 +5,7 @@ from urllib.parse import quote
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
-import noel as habillage   # décor de Noël (noel.py)
+import nouvelan as habillage   # décor de saison : nouvelan.py (Nouvel An) ou noel.py (Noël)
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SORTIE = os.path.join(ICI, "site")
@@ -67,28 +67,6 @@ TXT = {
         "altSergent": "Le Sergent Noclope te pointe du doigt en hurlant.", "altEcrase": "Le Sergent écrase une cigarette dans son poing.",
         "signatureLabel": "Signature de la recrue (ton e-mail)", "emailPlaceholder": "ton@email.ch", "signer": "Signer l'ordre",
         "signatureMini": "Tu reçois un seul e-mail, le jour de la sortie. Ton adresse est effacée au bout de 6 mois.",
-        # Noël : le teaser et l'offre (section affichée seulement en français, la vidéo est en français)
-        "noelTitre": "Livraison spéciale",
-        "noelChapeau": "Pour Noël, le Sergent prépare un cadeau : pour toi, ou pour un proche qui fume encore. Pas touche avant le 4 décembre.",
-        "noelAltVideo": "Teaser de Noël : le Sergent pose un cadeau devant toi, le paquet commence à s'ouvrir… « Pas touche ! Pas avant le 4 décembre ! »",
-        "noelLire": "Lire le teaser",
-        "noelOrdreTitre": "Ordre spécial de Noël", "noelOrdreRef": "Réf. PN-2512",
-        "noelRabaisTampon": "−15 %",
-        "noelRabais": "Rabais spécial Noël : −15 % sur le Programme 12 mois, du 4 au 25 décembre.",
-        "noelInfos": [
-            ("Prix", "33.91\u00a0CHF au lieu de 39.90\u00a0CHF (33,99\u00a0€ au lieu de 39,99\u00a0€), en paiement unique, sans abonnement."),
-            ("Pour qui", "Pour toi, ou à offrir à un proche qui fume."),
-            ("Où", "Dans l'appli, sur Google Play, dès le 4 décembre."),
-        ],
-        "noelEtapesTitre": "Offrir le programme",
-        "noelEtapes": [
-            "Dans l'appli, touche « Pour offrir » : son prénom, le tien et ton message.",
-            "Choisis quand la carte s'ouvre : le 24 décembre au soir, le 25 à minuit, le 1er janvier, tout de suite ou à la date de ton choix.",
-            "Envoie-lui le lien, ou imprime la carte avec son code QR.",
-            "Le jour venu, la carte s'ouvre et lui donne son code : 12 mois avec le Sergent.",
-        ],
-        "noelNote": "Le prénom et le message voyagent chiffrés dans le lien : ils ne sont jamais enregistrés sur nos serveurs. Offrir le programme reste possible toute l'année ; le rabais s'arrête le 25 décembre.",
-        "noelBouton": "Être prévenu le 4 décembre",
         "progTitre": "Le programme", "progChapeau": "Douze mois de discipline, dans ta poche.",
         "prog": [
             ("Il t'appelle. En vidéo.", "À tes heures de faiblesse, ton téléphone sonne : c'est le Sergent. Une envie ? C'est toi qui l'appelles, il décroche à toute heure."),
@@ -276,9 +254,6 @@ SORTIE_TXT = {
         "barreCta": "Télécharger l'appli", "barreCtaCourt": "Installer",
         "playBouton": "Télécharger sur Google Play",
         "playMini": "Gratuit à installer. Le programme complet s'essaie 7 jours.",
-        "noelChapeau": "Pour Noël, le Sergent prépare un cadeau : pour toi, ou pour un proche qui fume encore.",
-        "noelRabais": "Rabais spécial Noël : −15 % sur le Programme 12 mois, jusqu'au 25 décembre.",
-        "noelBouton": "Télécharger sur Google Play",
         "recuSuiteTexte": "Le Sergent t'attend sur Google Play : télécharge l'appli et signe ton premier ordre.",
     },
     "en": {
@@ -304,7 +279,6 @@ if PLAY_EN_LIGNE:
     for _l, _maj in SORTIE_TXT.items():
         TXT[_l].update(_maj)
         TXT[_l]["faq"] = [FAQ_SORTIE[_l].get(q, (q, r)) for q, r in TXT[_l]["faq"]]
-    TXT["fr"]["noelInfos"] = [(t, "Dans l'appli, sur Google Play.") if t == "Où" else (t, v) for t, v in TXT["fr"]["noelInfos"]]
     # Plus de champ e-mail sous le vote iPhone : le message ne renvoie plus vers la liste d'attente.
     TXT["fr"]["js"]["voteIosOk"] = "Vote iPhone compté. Plus il y a de votes, plus la version iPhone arrive vite."
     TXT["en"]["js"]["voteIosOk"] = "iPhone vote counted. The more votes, the sooner the iPhone version comes."
@@ -323,9 +297,62 @@ def appliquer_typo(d):
     if isinstance(d, tuple):
         return tuple(appliquer_typo(x) for x in d)
     if isinstance(d, dict):
-        return {k: (v if k in ("chemin", "autre", "autreChemin", "locale", "recuChemin", "prixDefaut", "emailPlaceholder") else appliquer_typo(v)) for k, v in d.items()}
+        return {k: (v if k in ("chemin", "autre", "autreChemin", "locale", "recuChemin", "nvGuideChemin", "prixDefaut", "emailPlaceholder") else appliquer_typo(v)) for k, v in d.items()}
     return d
 
+
+# ─────────── Nouvel An (nouvelan.py) : compte à rebours, offre −20 % et guide du 1er janvier ───────────
+VIDEO_NV = "nouvel-an-v1"      # site/video/nouvel-an-v1.mp4 (en français) ; sans le fichier, le Sergent en photo
+if habillage.ACTIF:
+    TXT["fr"].update({
+        "nvJjTitre": "Le jour J tombe dans", "nvJjAvant": "Jour J : ", "nvJjDate": "vendredi 1er janvier 2027", "nvJjApres": ", à minuit.",
+        "nvJjFiniGros": "C'est maintenant, soldat.", "nvJjFini": "Installe l'appli et signe ton premier ordre.",
+        "nvUnites": ["jours", "heures", "minutes", "secondes"],
+        "nvGuide": "Ton plan pour le 1er janvier", "nvGuideChemin": "/guide/arreter-de-fumer-1er-janvier", "nvVoirOffre": "−20 % jusqu'au 15 janvier",
+        "nvTitre": "Ta résolution, sans pitié", "nvChapeau": "Les autres auront oublié la leur dans dix jours. Toi, t'auras le Sergent sur le dos pendant douze mois.",
+        "nvAltVideo": "Vidéo du Nouvel An : « Bonne année, larve ! » Le Sergent te souhaite la bonne année, à sa façon.", "nvLire": "Lire la vidéo",
+        "nvAltImage": "Le Sergent au garde-à-vous, en salut militaire.",
+        "nvOrdreTitre": "Ordre spécial du Nouvel An", "nvOrdreRef": "Réf. PN-0101",
+        "nvRabaisTampon": "−20 %", "nvRabais": "Offre Nouvel An : −20 % sur le Programme 12 mois, jusqu'au 15 janvier.",
+        "nvInfos": [
+            ("Prix", "31.92\u00a0CHF au lieu de 39.90\u00a0CHF (31,99\u00a0€ au lieu de 39,99\u00a0€), en paiement unique, sans abonnement."),
+            ("Pour qui", "Pour toi, ou à offrir à un proche qui fume."),
+            ("Où", "Dans l'appli, sur Google Play."),
+        ],
+        "nvEtapesTitre": "Offrir le programme",
+        "nvEtapes": [
+            "Dans l'appli, touche « Pour offrir » : son prénom, le tien et ton message.",
+            "Choisis quand la carte s'ouvre : tout de suite, ou à la date de ton choix.",
+            "Envoie-lui le lien, ou imprime la carte avec son code QR.",
+            "Le jour venu, la carte s'ouvre et lui donne son code : 12 mois avec le Sergent.",
+        ],
+        "nvNote": "Le prénom et le message voyagent chiffrés dans le lien : ils ne sont jamais enregistrés sur nos serveurs. Offrir le programme reste possible toute l'année ; le rabais s'arrête le 15 janvier.",
+        "nvBouton": "Télécharger sur Google Play",
+    })
+    TXT["en"].update({
+        "nvJjTitre": "D-Day is in", "nvJjAvant": "D-Day: ", "nvJjDate": "Friday, January 1, 2027", "nvJjApres": ", at midnight.",
+        "nvJjFiniGros": "It starts now, soldier.", "nvJjFini": "Install the app and sign your first order.",
+        "nvUnites": ["days", "hours", "minutes", "seconds"],
+        "nvGuide": "Your plan for January 1", "nvGuideChemin": "/en/quit-smoking-new-year", "nvVoirOffre": "20% off until January 15",
+        "nvTitre": "Your resolution, zero mercy", "nvChapeau": "Everyone else will have forgotten theirs in ten days. You'll have the Sergeant on your back for twelve months.",
+        "nvAltImage": "The Sergeant standing at attention, saluting.",
+        "nvOrdreTitre": "Special New Year order", "nvOrdreRef": "Ref. PN-0101",
+        "nvRabaisTampon": "−20%", "nvRabais": "New Year offer: 20% off the 12-Month Program, until January 15.",
+        "nvInfos": [
+            ("Price", "US$31.99 instead of US$39.99, one-time payment, no subscription. Google Play shows the price in your currency."),
+            ("For whom", "For you, or as a gift for someone who smokes."),
+            ("Where", "In the app, on Google Play."),
+        ],
+        "nvEtapesTitre": "Give the program",
+        "nvEtapes": [
+            "In the app, tap the gift option: their first name, yours and your message.",
+            "Choose when the card opens: right away, or on the date you pick.",
+            "Send them the link, or print the card with its QR code.",
+            "On the day, the card opens and gives them their code: 12 months with the Sergeant.",
+        ],
+        "nvNote": "The name and message travel encrypted inside the link: they are never stored on our servers. You can give the program all year round; the discount ends on January 15.",
+        "nvBouton": "Get it on Google Play",
+    })
 
 TXT["fr"] = appliquer_typo(TXT["fr"])
 
@@ -335,7 +362,7 @@ def tete(d, l, titre, desc, chemin, noindex=False, extra="", og=None, alt=None):
     autres = alt if alt is not None else f'<link rel="alternate" hreflang="fr" href="{BASE}/"><link rel="alternate" hreflang="en" href="{BASE}/en"><link rel="alternate" hreflang="x-default" href="{BASE}/">' if not noindex else ""
     robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="max-image-preview:large">'
     return f"""<!doctype html>
-<html lang="{l}"{' class="noel"' if habillage.ACTIF else ''}>
+<html lang="{l}"{f' class="{habillage.CLASSE}"' if habillage.ACTIF else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -414,6 +441,17 @@ def script_textes(d, avec_motifs=False):
 
 def compte_a_rebours(d, l):
     """Compte à rebours jusqu'au jour J. site.js le fait tourner ; sans JavaScript, seule la date reste."""
+    if habillage.ACTIF:      # jusqu'à la fin de l'offre : le 1er janvier ; ensuite, « Disponible »
+        blocs = '<span class="jour-j-sep" aria-hidden="true">:</span>'.join(
+            f'<span class="jour-j-bloc"><b data-u="{u}">00</b><span>{e(nom)}</span></span>' for u, nom in zip("jhms", d["nvUnites"]))
+        return f"""<div class="jour-j nv" data-lancement="{habillage.JOUR_J}">
+<p class="jour-j-titre">{e(d['nvJjTitre'])}</p>
+<div class="jour-j-chiffres" role="timer">{blocs}</div>
+<p class="jour-j-fini"><b>{e(d['nvJjFiniGros'])}</b> {e(d['nvJjFini'])}</p>
+<p class="jour-j-date">{e(d['nvJjAvant'])}<time datetime="2027-01-01">{e(d['nvJjDate'])}</time>{e(d['nvJjApres'])}</p>
+<p class="nv-liens"><a class="bouton" href="{d['nvGuideChemin']}">{e(d['nvGuide'])}</a><a href="#nouvel-an">{e(d['nvVoirOffre'])}</a></p>
+</div>
+<div class="nv-hors"><div class="jour-j fini"><p class="jour-j-fini"><b>{e(d["dispoGros"])}</b> {e(d["dispo"])}</p></div></div>"""
     if PLAY_EN_LIGNE:
         return f'<div class="jour-j fini"><p class="jour-j-fini"><b>{e(d["dispoGros"])}</b> {e(d["dispo"])}</p></div>'
     cible = datetime(LANCEMENT.year, LANCEMENT.month, LANCEMENT.day, tzinfo=ZoneInfo("Europe/Zurich")).isoformat()
@@ -482,7 +520,7 @@ def page_accueil(l, avec_jeu):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in d["faq"]]},
     ]
     extra = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
-    v = "noel" if habillage.ACTIF else "v2"      # en décembre, le Sergent porte le bonnet
+    v = "v2"      # accueil-*-noel.webp : le Sergent avec le bonnet, pour décembre
     extra = (f'<link rel="preload" as="image" href="/img/sergent/accueil-mobile-{v}.webp" type="image/webp" media="(max-width: 1199px)" fetchpriority="high">'
              f'<link rel="preload" as="image" imagesrcset="/img/sergent/accueil-1400-{v}.webp 1400w, /img/sergent/accueil-2330-{v}.webp 2330w" imagesizes="1500px" type="image/webp" media="(min-width: 1200px)" fetchpriority="high">' + extra)
     liens_prog = d.get("progLiens", {})
@@ -514,25 +552,29 @@ def page_accueil(l, avec_jeu):
 </div>
 </section>"""
     noel = ""
-    if "noelTitre" in d:
-        infos = "".join(f"<dt>{e(t)}</dt><dd>{e(v)}</dd>" for t, v in d["noelInfos"])
-        etapes = "".join(f"<li>{e(x)}</li>" for x in d["noelEtapes"])
+    if "nvTitre" in d:
+        infos = "".join(f"<dt>{e(t)}</dt><dd>{e(v)}</dd>" for t, v in d["nvInfos"])
+        etapes = "".join(f"<li>{e(x)}</li>" for x in d["nvEtapes"])
+        if l == "fr" and os.path.exists(os.path.join(SORTIE, "video", VIDEO_NV + ".mp4")):
+            visuel = f"""<div class="noel-video" data-teaser>
+<video controls playsinline preload="none" width="720" height="1280" poster="/video/{VIDEO_NV}.webp" aria-label="{e(d['nvAltVideo'])}"><source src="/video/{VIDEO_NV}.mp4" type="video/mp4"></video>
+<button class="tampon teaser-lire" type="button" hidden><span><span class="tampon-icone" aria-hidden="true">&#9654;</span>{e(d['nvLire'])}</span></button>
+</div>"""
+        else:
+            visuel = f'<img class="nv-visuel" src="/img/sergent/salut.webp" alt="{e(d["nvAltImage"])}" width="420" height="394" loading="lazy">'
         noel = f"""
-<section class="section noel" id="noel" aria-labelledby="noel-titre">
+<section class="section noel nv" id="nouvel-an" aria-labelledby="nv-titre">
 <div class="cadre noel-grille">
-<div class="section-tete noel-tete"><h2 id="noel-titre">{e(d['noelTitre'])}</h2><p>{e(d['noelChapeau'])}</p></div>
-<div class="noel-video" data-teaser>
-<video controls playsinline preload="none" width="720" height="1280" poster="/video/noel-teaser-v1.webp" aria-label="{e(d['noelAltVideo'])}"><source src="/video/noel-teaser-v1.mp4" type="video/mp4"></video>
-<button class="tampon teaser-lire" type="button" hidden><span><span class="tampon-icone" aria-hidden="true">&#9654;</span>{e(d['noelLire'])}</span></button>
-</div>
-<article class="feuille noel-ordre" aria-labelledby="noel-ordre-titre">
-<div class="feuille-tete"><span class="feuille-titre" id="noel-ordre-titre">{e(d['noelOrdreTitre'])}</span><span class="feuille-ref">{e(d['noelOrdreRef'])}</span></div>
-<p class="noel-rabais"><span class="noel-tampon" aria-hidden="true">{e(d['noelRabaisTampon'])}</span><strong>{e(d['noelRabais'])}</strong></p>
+<div class="section-tete noel-tete"><h2 id="nv-titre">{e(d['nvTitre'])}</h2><p>{e(d['nvChapeau'])}</p></div>
+{visuel}
+<article class="feuille noel-ordre" aria-labelledby="nv-ordre-titre">
+<div class="feuille-tete"><span class="feuille-titre" id="nv-ordre-titre">{e(d['nvOrdreTitre'])}</span><span class="feuille-ref">{e(d['nvOrdreRef'])}</span></div>
+<p class="noel-rabais"><span class="noel-tampon" aria-hidden="true">{e(d['nvRabaisTampon'])}</span><strong>{e(d['nvRabais'])}</strong></p>
 <dl>{infos}</dl>
-<h3>{e(d['noelEtapesTitre'])}</h3>
+<h3>{e(d['nvEtapesTitre'])}</h3>
 <ol class="noel-etapes">{etapes}</ol>
-<p class="noel-note">{e(d['noelNote'])}</p>
-<a class="bouton" href="{e(lien_play(l, 'noel')) if PLAY_EN_LIGNE else '#signer'}">{e(d['noelBouton'])}</a>
+<p class="noel-note">{e(d['nvNote'])}</p>
+<a class="bouton" href="{e(lien_play(l, 'nouvelan')) if PLAY_EN_LIGNE else '#signer'}">{e(d['nvBouton'])}</a>
 </article>
 </div>
 </section>"""

@@ -1,7 +1,7 @@
 /* Écrase-Clopes hors ligne : garde la page du jeu et ce qu'il lui faut. Généré par build.py, ne pas modifier à la main. */
-const CACHE = "ecrase-clopes-33e7fce7f2";
+const CACHE = "ecrase-clopes-e526b4052f";
 const PAGE = "/ecrase-clopes";
-const FICHIERS = ["/ecrase-clopes", "/apple-touch-icon-v2.png", "/favicon-v2.png", "/fonts/courier-prime-latin-400-italic.woff2", "/fonts/courier-prime-latin-400-normal.woff2", "/fonts/courier-prime-latin-700-normal.woff2", "/fonts/stardos-stencil-latin-400-normal.woff2", "/fonts/stardos-stencil-latin-700-normal.woff2", "/img/icone-96-v2.webp", "/img/sergent/cadeau.webp", "/jeu.js?v=2", "/noel.js?v=1", "/site.js?v=8", "/style.css?v=6"];
+const FICHIERS = ["/ecrase-clopes", "/apple-touch-icon-v2.png", "/favicon-v2.png", "/fonts/courier-prime-latin-400-italic.woff2", "/fonts/courier-prime-latin-400-normal.woff2", "/fonts/courier-prime-latin-700-normal.woff2", "/fonts/stardos-stencil-latin-400-normal.woff2", "/fonts/stardos-stencil-latin-700-normal.woff2", "/img/icone-96-v2.webp", "/img/sergent/salut.webp", "/jeu.js?v=2", "/nouvelan.js?v=1", "/site.js?v=8", "/style.css?v=6"];
 
 self.addEventListener("install", (ev) => {
   ev.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
